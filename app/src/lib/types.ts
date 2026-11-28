@@ -1,17 +1,25 @@
-// testdata: kategorier for events
+// Kategorierne kommer nu fra databasen, så de er ikke en fast liste længere
+export type Category = string;
 
-export type Category = 'concert' | 'quiz' | 'art & music' | 'party' | 'talk' | 'meetup';
+export type ImageBlock = {
+	src: string;
+	alt: string;
+	copyright: string | null;
+	width: number;
+	height: number;
+};
 
 export type CalendarEvent = {
-	id: number;
+	id: string; // UUID fra CMS'et
 	title: string;
-	category: Category;
-	date: string; // '2026-11-19'
-	time: string; // '20:00'
+	extraDescription: string | null;
+	categories: Category[]; // M2M – et event kan have flere kategorier
+	date: string; // '2026-11-19' (dansk tid)
+	time: string; // '20:00' (dansk tid)
 	venue: string;
 	city: string;
-	description: string;
-	url: string;
+	url: string | null;
+	image: ImageBlock | null;
 };
 
 export type WeekGroup = {
