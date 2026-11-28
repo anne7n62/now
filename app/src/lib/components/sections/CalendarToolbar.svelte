@@ -6,12 +6,14 @@
 
 	let {
 		allWeeks,
+		categories,
 		selectedWeek = $bindable(),
 		selectedCategory = $bindable(),
 		search = $bindable(),
 		height = $bindable(0)
 	}: {
 		allWeeks: WeekGroup[];
+		categories: Category[];
 		selectedWeek: number | null;
 		selectedCategory: Category | 'all';
 		search: string;
@@ -21,7 +23,8 @@
 
 <!-- /***/ WEEK FILTERS **/ -->
 <div
-	bind:clientHeight={height} class="sticky top-(--header-h) z-20 flex flex-col gap-3 border-t border-ink bg-sage px-(--gutter) py-3 lg:flex-row lg:items-center lg:justify-between"
+	bind:clientHeight={height}
+	class="sticky top-(--header-h) z-20 flex flex-col gap-3 border-t border-ink bg-sage px-(--gutter) py-3 lg:flex-row lg:items-center lg:justify-between"
 >
 	<div role="group" aria-labelledby="week-filter-label" class="flex flex-wrap items-center gap-2.5">
 		<span id="week-filter-label" class="text-filter">Weekly filters:</span>
@@ -41,7 +44,7 @@
 	</div>
 
 	<div class="flex flex-wrap items-center gap-2.5">
-		<TypeFilter bind:value={selectedCategory} />
+		<TypeFilter {categories} bind:value={selectedCategory} />
 		<SearchField bind:value={search} />
 	</div>
 </div>

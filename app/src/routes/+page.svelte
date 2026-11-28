@@ -1,15 +1,19 @@
 <script lang="ts">
-	import { events } from '#lib/events.js';
+	import { tick } from 'svelte';
 	import { getUpcomingWeeks } from '#lib/utils/dates.js';
 	import type { CalendarEvent, Category } from '#lib/types.js';
+	import type { PageProps } from './$types';
 
 	import AnnouncementSection from '#lib/components/sections/AnnouncementSection.svelte';
 	import CoverSection from '#lib/components/sections/CoverSection.svelte';
 	import CalendarToolbar from '#lib/components/sections/CalendarToolbar.svelte';
 	import WeekCalendar from '#lib/components/sections/WeekCalendar.svelte';
 
+	// Data fra +page.server.ts (events og kategorier fra CMS'et)
+	let { data }: PageProps = $props();
+
 	//alle uger, filteres aldrig og skal bruge af uge-knapperne i toolbar
-	const allWeeks = getUpcomingWeeks(events);
+	const allWeeks = $derived(getUpcomingWeeks(data.events));
 
 	// State for filtre. null = "all weeks", 'all' = "all categories".
 	let selectedWeek = $state<number | null>(null);
@@ -17,16 +21,25 @@
 	let search = $state('');
 
 	//find højde på toolbar
-	  let toolbarH = $state(0);
+	let toolbarH = $state(0);
 
-	//
+	let calendar: HTMLElement;
+
+	async function scrollToCalendar() {
+		await tick();
+		const offset = parseFloat(getComputedStyle(calendar).scrollMarginTop);
+		if (calendar.getBoundingClientRect().top < offset - 1) {
+			calendar.scrollIntoView({ block: 'start' });
+		}
+	}
+
 	function matches(event: CalendarEvent) {
-		if (selectedCategory !== 'all' && event.category !== selectedCategory) return false;
+		if (selectedCategory !== 'all' && !event.categories.includes(selectedCategory)) return false;
 
 		const query = search.trim().toLowerCase();
 		if (!query) return true;
 
-		const text = `${event.title} ${event.venue} ${event.city} ${event.description}`;
+		const text = `${event.title} ${event.extraDescription ?? ''} ${event.venue} ${event.city}`;
 		return text.toLowerCase().includes(query);
 	}
 
@@ -41,8 +54,39 @@
 
 <CoverSection />
 
-<section id="calendar" aria-label="Event calendar" class="scroll-mt-(--header-h)" style="--toolbar-h: {toolbarH}px">
-	<CalendarToolbar {allWeeks} bind:selectedWeek bind:selectedCategory bind:search bind:height={toolbarH} />
+<section
+	bind:this={calendar}
+	id="calendar"
+	aria-label="Event calendar"
+	class="scroll-mt-(--header-h)"
+	style="--toolbar-h: {toolbarH}px"
+>
+	<CalendarToolbar
+		{allWeeks}
+		categories={data.categories}
+		bind:selectedWeek={
+			() => selectedWeek,
+			(value) => {
+				selectedWeek = value;
+				scrollToCalendar();
+			}
+		}
+		bind:selectedCategory={
+			() => selectedCategory,
+			(value) => {
+				selectedCategory = value;
+				scrollToCalendar();
+			}
+		}
+		bind:search={
+			() => search,
+			(value) => {
+				search = value;
+				scrollToCalendar();
+			}
+		}
+		bind:height={toolbarH}
+	/>
 	<WeekCalendar {weeks} />
 </section>
 
