@@ -9,6 +9,7 @@
 	--color-pink: #fad2f6;
 	--color-butter: #fff3c4;
 	--color-sky: #bfceff;
+	--color-error: #b3261e;
 
 	--font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
 	--font-serif: 'Instrument Serif', Georgia, serif;
@@ -44,7 +45,7 @@
 @utility text-h1 {
 	font-family: var(--font-sans);
 	font-weight: 700;
-	font-size: clamp(2.75rem, 6vw, 87px);
+	font-size: clamp(2.75rem, 7vw, 100px);
 	line-height: 1.035;
 	letter-spacing: -0.05em;
 }
@@ -107,4 +108,20 @@
 	font-weight: 400;
 	font-size: 10px;
 	line-height: 14px;
+}
+
+@utility text-h3-accent {
+	font-family: var(--font-serif);
+	font-weight: 400;
+	font-size: clamp(1.375rem, 2.5vw, 37px);
+	line-height: 1;
+	letter-spacing: -0.04em;
+}
+
+@utility text-body-accent {
+	font-family: var(--font-serif);
+	font-weight: 400;
+	font-size: clamp(1.25rem, 2.2vw, 32px);
+	line-height: 1.08;
+	letter-spacing: -0.03em;
 }
