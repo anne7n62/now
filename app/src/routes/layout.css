@@ -69,7 +69,7 @@
 @utility text-h3 {
 	font-family: var(--font-sans);
 	font-weight: 400;
-	font-size: clamp(1.375rem, 2.5vw, 37px);
+	font-size: clamp(1.375rem, 3vw, 44px);
 	line-height: 1;
 	letter-spacing: -0.04em;
 }
