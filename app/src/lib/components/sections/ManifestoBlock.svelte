@@ -19,21 +19,26 @@
 	const paragraphs = $derived(toParagraphs(text));
 </script>
 
-<section aria-labelledby="manifesto-heading">
-	<TicketFrame fill={themeColors[color]}>
-		<div>
-			<h2 id="manifesto-heading">{title}</h2>
+<section aria-labelledby="manifesto-heading" class="px-(--gutter) py-16 lg:py-24">
+	<TicketFrame
+		fill={themeColors[color]}
+		class="transition-transform duration-300 ease-out hover:-rotate-1 motion-reduce:transition-none motion-reduce:hover:rotate-0"
+	>
+		<div class="grid gap-10 p-8 md:p-12 lg:grid-cols-[2fr_3fr] lg:gap-14 lg:p-16">
+			<h2 id="manifesto-heading" class="text-h1 wrap-break-word uppercase">{title}</h2>
 
-			<div>
+			<div class="flex flex-col gap-6">
 				{#each paragraphs as paragraph, i (i)}
-					<p>{paragraph}</p>
+					<p class="text-body-accent">{paragraph}</p>
 				{/each}
 			</div>
 
-			<div>
-				<p>
+			<div
+				class="flex flex-col gap-6 dashed-t pt-10 sm:flex-row sm:items-end sm:justify-between lg:col-span-2"
+			>
+				<p class="text-h3">
 					Got something happening?
-					<span>Get your event on the calendar.</span>
+					<span class="block font-serif">Get your event on the calendar.</span>
 				</p>
 				<LinkButton href={resolve('/add-event')} variant="primary" external={false}>
 					Add your event
