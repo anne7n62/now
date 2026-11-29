@@ -5,8 +5,8 @@
 	let { moment }: { moment: CityMoment } = $props();
 </script>
 
-<figure>
-	<div>
+<figure class="flex flex-col gap-4 pb-16 lg:pb-24">
+	<div class="relative">
 		<img
 			src={moment.image.src}
 			alt={moment.image.alt}
@@ -14,12 +14,15 @@
 			height={moment.image.height}
 			loading="lazy"
 			decoding="async"
+			class="aspect-[3/2] w-full border-y border-ink object-cover md:aspect-[2/1]"
 		/>
 		{#if moment.image.copyright}
-			<span>
+			<span
+				class="absolute bottom-3 left-1/2 rotate-180 text-meta text-white/90 drop-shadow-sm [writing-mode:vertical-rl]"
+			>
 				{moment.image.copyright}
 			</span>
 		{/if}
 	</div>
-	<figcaption>{moment.caption}</figcaption>
+	<figcaption class="max-w-xl self-end px-(--gutter) text-details">{moment.caption}</figcaption>
 </figure>
