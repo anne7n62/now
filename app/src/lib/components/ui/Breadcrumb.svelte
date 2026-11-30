@@ -13,22 +13,25 @@
 	const parent = $derived(items.findLast((item) => item.href));
 </script>
 
-<nav aria-label="Breadcrumb">
+<nav aria-label="Breadcrumb" class="text-filter text-ink-soft">
 	{#if parent}
-		<a href={parent.href}>
+		<a
+			href={parent.href}
+			class="inline-flex items-center gap-1 underline-offset-4 hover:underline md:hidden"
+		>
 			<ChevronLeft size={14} aria-hidden="true" />
 			Back to {parent.label}
 		</a>
 	{/if}
 
-	<ol>
+	<ol class="hidden flex-wrap items-center gap-1.5 md:flex">
 		{#each items as item, i (item.label)}
-			<li>
+			<li class="flex items-center gap-1.5">
 				{#if i > 0}
 					<span aria-hidden="true">/</span>
 				{/if}
 				{#if item.href}
-					<a href={item.href}>{item.label}</a>
+					<a href={item.href} class="underline-offset-4 hover:underline">{item.label}</a>
 				{:else}
 					<span aria-current="page">{item.label}</span>
 				{/if}

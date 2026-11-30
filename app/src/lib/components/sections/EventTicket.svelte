@@ -12,17 +12,19 @@
 </script>
 
 <TicketFrame>
-	<div>
-		<div>
-			<div>
-				<!-- Titlen gemmes normalt i CMS'et og vises med versaler her via CSS -->
-				<h1>{event.title}</h1>
+	<div
+		class="grid gap-10 px-6 py-10 md:px-12 md:py-14 lg:grid-cols-2 lg:items-stretch lg:gap-14 lg:px-[clamp(3rem,4vw,4.5rem)] lg:py-20"
+	>
+		<div class="flex flex-col items-start justify-between gap-10">
+			<div class="flex flex-col gap-4">
+				<!-- Titlen vises som den er skrevet i CMS'et -->
+				<h1 class="text-h1 text-balance break-words text-ink-soft">{event.title}</h1>
 
-				<p>
+				<p class="text-h2-accent">
 					<time datetime="{event.date}T{event.time}">{day.weekday}&nbsp; {day.date}</time>
 				</p>
 
-				<p>
+				<p class="text-h3">
 					{event.venue}, {event.city}<br />
 					Kl. {event.time}
 				</p>

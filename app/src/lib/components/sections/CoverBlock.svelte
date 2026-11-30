@@ -5,7 +5,7 @@
 	const weeks = $derived(editorial.weeks.map((week) => `${week}'`).join('  '));
 </script>
 
-<section class="grid border-b border-dashed border-ink lg:grid-cols-[52fr_48fr]">
+<section class="grid dashed-b lg:grid-cols-[52fr_48fr]">
 	<div class="flex flex-col justify-between gap-16 px-(--gutter) pt-10 pb-8 lg:pt-12 lg:pr-6">
 		<h1 class="text-h1">
 			{editorial.title.text}
