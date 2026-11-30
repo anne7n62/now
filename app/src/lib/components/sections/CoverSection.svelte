@@ -1,20 +1,7 @@
 <script>
-	const graphicButtons = [
-		{
-			href: '#calendar',
-			src: '/images/on-this-day.svg',
-			alt: 'On this day',
-			width: 216,
-			height: 94
-		},
-		{
-			// TODO: link til big plans
-			src: '/images/big-plans.svg',
-			alt: 'Big plans',
-			width: 334,
-			height: 96
-		}
-	];
+	import { resolve } from '$app/paths';
+	import BigPlansBadge from '#lib/components/ui/BigPlansBadge.svelte';
+	import OnThisDayBadge from '#lib/components/ui/OnThisDayBadge.svelte';
 </script>
 
 <section class="px-(--gutter) py-16 md:py-[100px]">
@@ -22,21 +9,19 @@
 		<h1 class="text-h1">
 			Aarhus <span class="font-serif font-normal">event calendar</span>
 			<br />
-			What happening?
+			this is the moment
 		</h1>
 
 		<div class="flex flex-wrap items-end gap-[22px]">
-			{#each graphicButtons as button (button.src)}
-				<a href={button.href} class="block transition-transform hover:-rotate-2">
-					<img
-						src={button.src}
-						alt={button.alt}
-						width={button.width}
-						height={button.height}
-						class="h-auto max-w-full"
-					/>
-				</a>
-			{/each}
+			<a href="#calendar" class="block transition-transform hover:-rotate-2">
+				<OnThisDayBadge />
+			</a>
+			<a
+				href="{resolve('/editorial')}#big-events"
+				class="block transition-transform hover:-rotate-2"
+			>
+				<BigPlansBadge />
+			</a>
 		</div>
 	</div>
 </section>
