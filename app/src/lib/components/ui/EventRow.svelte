@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ChevronDown } from '@lucide/svelte';
+	import { ChevronDown, MapPin } from '@lucide/svelte';
 	import CategoryTag from '#lib/components/ui/CategoryTag.svelte';
 	import PillButton from '#lib/components/ui/PillButton.svelte';
 	import ImageBlock from '#lib/components/ui/ImageBlock.svelte';
@@ -80,7 +80,10 @@
 						{#if event.extraDescription}
 							<p>{event.extraDescription}</p>
 						{/if}
-						<p class="text-button">{event.venue}, {event.city}</p>
+						<p class="flex items-center gap-1.5 text-button">
+							<MapPin size={14} aria-hidden="true" class="shrink-0" />
+							{event.venue}, {event.city}
+						</p>
 					</div>
 
 					{#if event.url}
