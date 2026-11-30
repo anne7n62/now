@@ -11,21 +11,25 @@
 </script>
 
 {#if events.length}
-	<section id="big-events" aria-labelledby="big-events-heading">
-		<div>
-			<h2 id="big-events-heading">
-				<span>Let’s plan <span>some</span></span>
+	<section
+		id="big-events"
+		aria-labelledby="big-events-heading"
+		class="flex scroll-mt-(--header-h) flex-col gap-6 px-(--gutter) py-16 lg:py-24"
+	>
+		<div class="flex flex-wrap items-end justify-between gap-6">
+			<h2 id="big-events-heading" class="flex flex-col items-start gap-3">
+				<span class="text-h2">Let’s plan <span class="font-serif font-normal">some</span></span>
 				<BigPlansBadge />
 			</h2>
-			<p>
-				<span>Curated events</span>
-				<span>special picks by now</span>
+			<p class="flex flex-col pb-2">
+				<span class="text-eyebrow">Curated events</span>
+				<span class="text-meta">special picks by now</span>
 			</p>
 		</div>
 
-		<ul>
+		<ul class="grid border-t border-l border-ink sm:grid-cols-2 lg:grid-cols-4">
 			{#each events.slice(0, 8) as event (event.id)}
-				<li>
+				<li class="border-r border-b border-ink">
 					<CuratedEventCard {event} />
 				</li>
 			{/each}
