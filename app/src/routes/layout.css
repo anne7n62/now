@@ -16,7 +16,17 @@
 }
 :root {
 	--gutter: 1rem;
-	--header-h: 4.5rem; //TO DO: find den rigtige højde på headeren --- IGNORE ---
+
+	/* Stiplet streg – bruges af TicketFrame og dashed-* utilities nedenfor */
+	--dash: 6px;
+	--dash-gap: 5px;
+	--dash-width: 1.5px;
+	--dash-line: repeating-linear-gradient(
+		to right,
+		var(--color-ink) 0 var(--dash),
+		transparent var(--dash) calc(var(--dash) + var(--dash-gap))
+	);
+	--header-h: 4.5rem; /* TODO: find den rigtige højde på headeren */
 }
 @media (min-width: 48rem) {
 	:root {
@@ -39,6 +49,38 @@
 		outline: 2px solid var(--color-ink);
 		outline-offset: 2px;
 	}
+}
+
+/*
+	Stiplede linjer med samme streg som TicketFrame-rammen.
+	border-style: dashed kan ikke styre stregernes længde, så linjen tegnes som baggrund
+	i en gennemsigtig border – så ligger den uden for indholdet og bliver ikke dækket af fx billeder.
+*/
+@utility dashed-t {
+	border-top: var(--dash-width) solid transparent;
+	background-image: var(--dash-line);
+	background-size: 100% var(--dash-width);
+	background-position: top;
+	background-repeat: no-repeat;
+	background-origin: border-box;
+}
+
+@utility dashed-b {
+	border-bottom: var(--dash-width) solid transparent;
+	background-image: var(--dash-line);
+	background-size: 100% var(--dash-width);
+	background-position: bottom;
+	background-repeat: no-repeat;
+	background-origin: border-box;
+}
+
+@utility dashed-y {
+	border-block: var(--dash-width) solid transparent;
+	background-image: var(--dash-line), var(--dash-line);
+	background-size: 100% var(--dash-width);
+	background-position: top, bottom;
+	background-repeat: no-repeat;
+	background-origin: border-box;
 }
 
 /* Tekststile fra Figma – navngivet som i designet */
