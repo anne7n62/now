@@ -1,6 +1,7 @@
 <script lang="ts">
 	import CoverBlock from '#lib/components/sections/CoverBlock.svelte';
 	import EditorsNote from '#lib/components/sections/EditorsNote.svelte';
+	import CuratedEventsGrid from '#lib/components/sections/CuratedEventsGrid.svelte';
 	import QuoteBlock from '#lib/components/sections/QuoteBlock.svelte';
 	import CityMoment from '#lib/components/sections/CityMoment.svelte';
 	import FeatureBlock from '#lib/components/sections/FeatureBlock.svelte';
@@ -19,6 +20,7 @@
 <main class="bg-white">
 	<CoverBlock {editorial} />
 	<EditorsNote text={editorial.intro} />
+	<CuratedEventsGrid events={editorial.curatedEvents} />
 	<QuoteBlock quote={editorial.localVoice} />
 	<CityMoment moment={editorial.cityMoment} />
 	<QuoteBlock quote={editorial.mission} />
