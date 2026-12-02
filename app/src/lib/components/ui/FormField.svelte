@@ -1,8 +1,3 @@
-<!--
-	Label, hjælpetekst og fejlbesked omkring et formularfelt.
-	Feltet selv kommer som snippet og får id, aria-describedby og aria-invalid med,
-	så skærmlæsere læser label, hjælpetekst og fejl op sammen med feltet.
--->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
