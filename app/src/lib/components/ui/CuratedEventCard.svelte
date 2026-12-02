@@ -2,6 +2,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import EventImage from '#lib/components/ui/EventImage.svelte';
+	import NewTag from '#lib/components/ui/NewTag.svelte';
 	import { formatDateRange, formatLongDate } from '#lib/utils/dates.js';
 	import type { BigEvent } from '#lib/types.js';
 
@@ -16,8 +17,13 @@
 	class="group flex h-full flex-col gap-12 px-6 pt-14 pb-6 transition-colors hover:bg-butter lg:pt-20"
 >
 	{#if event.image}
-		<div class="mx-auto w-40 transition-transform group-hover:-rotate-2 motion-reduce:transition-none">
+		<div
+			class="relative mx-auto w-40 transition-transform group-hover:-rotate-2 motion-reduce:transition-none"
+		>
 			<EventImage image={event.image} label="{event.category}: {event.title}" size="sm" />
+			{#if event.isNew}
+				<NewTag class="absolute -top-8 -left-12" />
+			{/if}
 		</div>
 	{/if}
 
