@@ -7,9 +7,16 @@
 		{ href: resolve('/editorial'), label: 'Editorial' },
 		{ href: resolve('/add-event'), label: 'Add Event' }
 	];
+
+	let height = $state(0);
+
+	$effect(() => {
+		document.documentElement.style.setProperty('--header-h', `${height}px`);
+	});
 </script>
 
 <header
+	bind:offsetHeight={height}
 	class="sticky top-0 z-30 flex items-center justify-between border-b-2 border-ink bg-white px-(--gutter) py-4"
 >
 	<Logo />
