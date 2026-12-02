@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 145.86 53.92">
+  <defs>
+    <style>
+      .cls-1 {
+        letter-spacing: .01em;
+      }
+
+      .cls-2 {
+        letter-spacing: -.04em;
+      }
+
+      .cls-3 {
+        letter-spacing: .05em;
+      }
+
+      .cls-4 {
+        fill: #ffe1ff;
+      }
+
+      .cls-5 {
+        font-family: Gogh-Bold, Gogh;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .cls-5, .cls-6 {
+        fill: #231f20;
+      }
+
+      .cls-7 {
+        letter-spacing: .02em;
+      }
+
+      .cls-8 {
+        letter-spacing: 0em;
+      }
+
+      .cls-9 {
+        letter-spacing: .02em;
+      }
+
+      .cls-6 {
+        font-family: InstrumentSerif-Regular, 'Instrument Serif';
+        font-size: 28.8px;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <path class="cls-4" d="M111.79,0H17.02V16.14c5.62,0,10.17,4.55,10.17,10.17s-4.55,10.17-10.17,10.17v15.9H111.79c14.47,0,26.19-11.73,26.19-26.19h0c0-14.47-11.73-26.19-26.19-26.19Z"/>
+    <text class="cls-6" transform="translate(37.07 27.19)"><tspan x="0" y="0">(</tspan><tspan class="cls-8" x="9.79" y="0">O</tspan><tspan class="cls-9" x="25.11" y="0">N</tspan><tspan x="41.24" y="0">)</tspan></text>
+    <text class="cls-5" transform="translate(39.02 45.79)"><tspan class="cls-3" x="0" y="0">THIS </tspan><tspan class="cls-1" x="38.42" y="0">D</tspan><tspan class="cls-2" x="48.99" y="0">A</tspan><tspan class="cls-7" x="58.67" y="0">Y</tspan></text>
+  </g>
+</svg>

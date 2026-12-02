@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1012.15 161.55">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+      }
+
+      .cls-2 {
+        clip-path: url(#clippath-1);
+      }
+
+      .cls-3 {
+        fill: #fff;
+      }
+
+      .cls-4 {
+        fill: #f1f1f2;
+      }
+
+      .cls-5 {
+        clip-path: url(#clippath);
+      }
+    </style>
+    <clipPath id="clippath">
+      <rect class="cls-1" x="217.21" width="20" height="20"/>
+    </clipPath>
+    <clipPath id="clippath-1">
+      <rect class="cls-1" x="783.23" y="15.92" width="20" height="20"/>
+    </clipPath>
+  </defs>
+  <g class="cls-5">
+    <path class="cls-4" d="M4.5,94.41c2.48,0,4.5-2.02,4.5-4.5s-2.02-4.5-4.5-4.5-4.5,2.01-4.5,4.5S2.01,94.41,4.5,94.41"/>
+    <path d="M4,92.41c1.1,0,2-.9,2-2s-.9-2-2-2-2,.89-2,2S2.89,92.41,4,92.41"/>
+  </g>
+  <circle cx="137.17" cy="72.71" r="72.71"/>
+  <circle class="cls-3" cx="145.75" cy="95.87" r="29.09"/>
+  <circle cx="145.75" cy="104.83" r="13.17"/>
+  <g class="cls-2">
+    <path class="cls-4" d="M570.53,110.32c2.48,0,4.5-2.01,4.5-4.5s-2.02-4.5-4.5-4.5-4.5,2.02-4.5,4.5S568.04,110.32,570.53,110.32"/>
+    <path d="M570.03,108.32c1.1,0,2-.89,2-2s-.9-2-2-2-2,.9-2,2S568.92,108.32,570.03,108.32"/>
+  </g>
+  <circle cx="981.93" cy="88.84" r="30.22"/>
+  <circle class="cls-3" cx="985.63" cy="98.38" r="12.09"/>
+  <circle cx="985.63" cy="102.1" r="5.48"/>
+  <circle cx="702.87" cy="88.84" r="72.71"/>
+  <circle class="cls-3" cx="711.78" cy="111.79" r="29.09"/>
+  <circle cx="711.78" cy="120.75" r="13.17"/>
+</svg>
