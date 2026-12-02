@@ -4,6 +4,8 @@
 	import EventTicket from '#lib/components/sections/EventTicket.svelte';
 	import EventAbout from '#lib/components/sections/EventAbout.svelte';
 	import EventPager from '#lib/components/sections/EventPager.svelte';
+	import ContentBlocks from '#lib/components/sections/ContentBlocks.svelte';
+	import CopyLinkButton from '#lib/components/ui/CopyLinkButton.svelte';
 	import type { PageProps } from './$types';
 
 	// event, previous og next fra +page.ts
@@ -20,10 +22,14 @@
 	<title>{data.event.title} – NOW Aarhus</title>
 </svelte:head>
 
-<main class="flex flex-col gap-10 bg-paper px-(--gutter) pt-6 pb-16 md:gap-16 md:pt-8 md:pb-24">
-	<Breadcrumb items={crumbs} />
+<main class="flex flex-col gap-10 bg-paper px-(--gutter) pt-6 pb-16 md:gap-8 md:pt-8 md:pb-24">
+	<div class="flex items-center justify-between gap-4">
+		<Breadcrumb items={crumbs} />
+		<CopyLinkButton />
+	</div>
 	<EventTicket event={data.event} />
 	<EventAbout event={data.event} />
+	<ContentBlocks blocks={data.event.blocks} />
 </main>
 
 <EventPager previous={data.previous} next={data.next} />
