@@ -26,7 +26,7 @@
 		var(--color-ink) 0 var(--dash),
 		transparent var(--dash) calc(var(--dash) + var(--dash-gap))
 	);
-	--header-h: 4.5rem; /* TODO: find den rigtige højde på headeren */
+	--header-h: 4.5rem;
 }
 @media (min-width: 48rem) {
 	:root {
