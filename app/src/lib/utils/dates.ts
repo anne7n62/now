@@ -1,4 +1,3 @@
-//Hjælpe funktioner, der bruges til at håndtere datoer og uger
 import type { CalendarEvent, WeekGroup } from '#lib/types.js';
 
 /** '2026-11-19' → Date at local midnight. Adding 'T00:00' avoids the day shifting because of time zones. */
@@ -72,4 +71,25 @@ export function todayKey(today = new Date()): string {
 
 export function isToday(date: string, today = new Date()): boolean {
 	return date === todayKey(today);
+}
+
+export function formatLongDate(date: string): { weekday: string; date: string } {
+	const d = toDate(date);
+	const weekday = new Intl.DateTimeFormat('en-GB', { weekday: 'long' }).format(d);
+	const dd = String(d.getDate()).padStart(2, '0');
+	const mm = String(d.getMonth() + 1).padStart(2, '0');
+	return { weekday, date: `${dd}.${mm}.${d.getFullYear()}` };
+}
+
+export function formatShortDate(date: string): string {
+	return new Intl.DateTimeFormat('en-GB', {
+		day: 'numeric',
+		month: 'short',
+		year: 'numeric'
+	}).format(toDate(date));
+}
+
+export function formatDateRange(start: string, end: string | null): string {
+	const from = formatLongDate(start).date;
+	return end && end !== start ? `${from} – ${formatLongDate(end).date}` : from;
 }
