@@ -1,23 +1,47 @@
+<!--
+	Editorial-cover: avishoved (hvad, hvilken udgave, hvilke datoer), overskrift og
+	starten af editor's note til venstre, coverfoto ud til kanten til højre.
+-->
 <script lang="ts">
+	import { ArrowDown } from '@lucide/svelte';
+	import { formatWeeksRange } from '#lib/utils/dates.js';
+	import { toParagraphs } from '#lib/utils/text.js';
 	import type { Editorial } from '#lib/types.js';
+
 	let { editorial }: { editorial: Editorial } = $props();
 
-	const weeks = $derived(editorial.weeks.map((week) => `${week}'`).join('  '));
+	const dates = $derived(formatWeeksRange(editorial.year, editorial.weeks));
+	const lede = $derived(toParagraphs(editorial.intro)[0] ?? '');
 </script>
 
 <section class="grid dashed-b lg:grid-cols-[52fr_48fr]">
 	<div
-		class="flex flex-col justify-between gap-16 pt-10 pr-(--gutter) pb-8 pl-content lg:pt-12 lg:pr-6"
+		class="flex flex-col justify-between gap-12 pt-6 pr-(--gutter) pb-8 pl-content lg:pt-8 lg:pr-10 lg:pb-10"
 	>
-		<h1 class="text-h1">
-			{editorial.title.text}
-			<span class="block font-serif font-normal">{editorial.title.accent}</span>
-		</h1>
+		<div class="flex flex-col gap-10 lg:gap-14">
+			<p class="flex flex-wrap justify-between gap-x-6 gap-y-1 dashed-b pb-3 text-button">
+				<span>NOW Editorial · No {editorial.issue}</span>
+				<span>{dates} {editorial.year}</span>
+			</p>
 
-		<p class="self-end text-right text-h3-accent">
-			Edit No {editorial.issue}<br />
-			<span class="whitespace-pre">Week {weeks}</span>
-		</p>
+			<h1 class="text-h1">
+				{editorial.title.text}
+				<span class="block font-serif font-normal">{editorial.title.accent}</span>
+			</h1>
+		</div>
+
+		{#if lede}
+			<div class="flex max-w-[36rem] flex-col items-start gap-4">
+				<p class="line-clamp-4 text-h3-accent">{lede}</p>
+				<a
+					href="#editors-note"
+					class="inline-flex items-center gap-1.5 text-button underline-offset-4 hover:underline"
+				>
+					Read the editor’s note
+					<ArrowDown size={16} aria-hidden="true" />
+				</a>
+			</div>
+		{/if}
 	</div>
 
 	<figure class="relative">
