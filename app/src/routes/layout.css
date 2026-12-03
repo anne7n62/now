@@ -16,6 +16,8 @@
 }
 :root {
 	--gutter: 1rem;
+	/* Største bredde på indholdet. Baggrunde, billeder og vandrette streger går stadig helt ud */
+	--content-max: 1440px;
 
 	/* Stiplet streg – bruges af TicketFrame og dashed-* utilities nedenfor */
 	--dash: 6px;
@@ -51,11 +53,30 @@
 	}
 }
 
+/* Container: holder indholdet i en sektion inden for --content-max, centreret */
+@utility container-content {
+	width: 100%;
+	max-width: var(--content-max);
+	margin-inline: auto;
+}
+
+/*
+	Til sektioner delt i to, hvor billedet går helt ud til kanten i den ene side:
+	tekst-kolonnen får samme kant som container-content i den anden side.
+*/
+@utility pl-content {
+	padding-left: max(var(--gutter), (100vw - var(--content-max)) / 2);
+}
+@utility pr-content {
+	padding-right: max(var(--gutter), (100vw - var(--content-max)) / 2);
+}
+
 /*
 	Stiplede linjer med samme streg som TicketFrame-rammen.
 	border-style: dashed kan ikke styre stregernes længde, så linjen tegnes som baggrund
 	i en gennemsigtig border – så ligger den uden for indholdet og bliver ikke dækket af fx billeder.
 */
+
 @utility dashed-t {
 	border-top: var(--dash-width) solid transparent;
 	background-image: var(--dash-line);
