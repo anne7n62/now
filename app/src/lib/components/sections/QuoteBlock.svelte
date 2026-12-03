@@ -1,6 +1,6 @@
 <!--
-	Citat med afsender. Bruges til "local voice" (med overskrift og playlist-link)
-	og "our mission" (med lille overskrift/eyebrow).
+	Citat med afsender. Bruges til "local voice" (med overskrift og playlist-link).
+	Kan også vise en lille overskrift (eyebrow) i stedet for en stor.
 -->
 <script lang="ts">
 	import { ArrowUpRight } from '@lucide/svelte';
