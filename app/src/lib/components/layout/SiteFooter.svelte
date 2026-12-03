@@ -4,7 +4,6 @@
 
 	const links = [
 		{ href: resolve('/editorial'), label: 'Editorial' },
-		{ href: resolve('/manifesto'), label: 'Manifesto' },
 		{ href: resolve('/add-event'), label: 'Add Event' }
 	];
 </script>
