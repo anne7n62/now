@@ -45,7 +45,7 @@
 </script>
 
 <section aria-labelledby="manifesto-heading" class="overflow-x-clip px-(--gutter) py-16 lg:py-24">
-	<div {@attach tiltOnScroll}>
+	<div {@attach tiltOnScroll} class="container-content">
 		<TicketFrame
 			fill={themeColors[color]}
 			class="transition-transform duration-300 ease-out hover:-rotate-1 motion-reduce:transition-none motion-reduce:hover:rotate-0"

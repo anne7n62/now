@@ -14,11 +14,8 @@
 	const ctaIsExternal = $derived(!spotlight.cta?.url.startsWith('/'));
 </script>
 
-<section
-	aria-labelledby="spotlight-heading"
-	class="grid dashed-y lg:grid-cols-[52fr_48fr]"
->
-	<div class="flex flex-col gap-3 px-(--gutter) py-12 lg:py-24 lg:pr-12">
+<section aria-labelledby="spotlight-heading" class="grid dashed-y lg:grid-cols-[52fr_48fr]">
+	<div class="flex flex-col gap-3 py-12 pr-(--gutter) pl-content lg:py-24 lg:pr-12">
 		<p class="text-eyebrow">{spotlight.eyebrow}</p>
 		<h2 id="spotlight-heading" class="text-h2">{spotlight.title}</h2>
 		<div class="mt-6 flex max-w-xl flex-col gap-5">

@@ -24,5 +24,9 @@
 			</span>
 		{/if}
 	</div>
-	<figcaption class="max-w-xl self-end px-(--gutter) text-details">{moment.caption}</figcaption>
+	<figcaption class="px-(--gutter) text-details">
+		<span class="container-content flex justify-end">
+			<span class="max-w-xl">{moment.caption}</span>
+		</span>
+	</figcaption>
 </figure>

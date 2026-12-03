@@ -6,7 +6,9 @@
 </script>
 
 <section class="grid dashed-b lg:grid-cols-[52fr_48fr]">
-	<div class="flex flex-col justify-between gap-16 px-(--gutter) pt-10 pb-8 lg:pt-12 lg:pr-6">
+	<div
+		class="flex flex-col justify-between gap-16 pt-10 pr-(--gutter) pb-8 pl-content lg:pt-12 lg:pr-6"
+	>
 		<h1 class="text-h1">
 			{editorial.title.text}
 			<span class="block font-serif font-normal">{editorial.title.accent}</span>

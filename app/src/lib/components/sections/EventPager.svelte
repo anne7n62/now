@@ -17,7 +17,7 @@ navigation mellem events
 			<a
 				href={resolve('/editorial/events/[slug]', { slug: previous.slug })}
 				rel="prev"
-				class="group flex flex-col items-start gap-1.5 border-b border-ink px-(--gutter) py-6 transition-colors hover:bg-butter sm:border-r sm:border-b-0 md:py-8"
+				class="group flex flex-col items-start gap-1.5 border-b border-ink py-6 pr-(--gutter) pl-content transition-colors hover:bg-butter sm:border-r sm:border-b-0 md:py-8"
 			>
 				<span class="inline-flex items-center gap-1.5 text-filter">
 					<ArrowLeft
@@ -38,7 +38,7 @@ navigation mellem events
 			<a
 				href={resolve('/editorial/events/[slug]', { slug: next.slug })}
 				rel="next"
-				class="group flex flex-col items-end gap-1.5 px-(--gutter) py-6 text-right transition-colors hover:bg-butter md:py-8"
+				class="group flex flex-col items-end gap-1.5 py-6 pr-content pl-(--gutter) text-right transition-colors hover:bg-butter md:py-8"
 			>
 				<span class="inline-flex items-center gap-1.5 text-filter">
 					Next event

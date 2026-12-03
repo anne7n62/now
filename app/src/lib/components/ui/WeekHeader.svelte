@@ -8,5 +8,7 @@
 	id="week-{week.key}"
 	class="border-y border-ink bg-pink px-(--gutter) py-3 font-serif text-[22px] leading-4"
 >
-	Week {week.week} ({formatWeekRange(week.year, week.week)})
+	<span class="container-content block">
+		Week {week.week} ({formatWeekRange(week.year, week.week)})
+	</span>
 </h2>

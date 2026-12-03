@@ -16,23 +16,23 @@
 		<LiveClock city="Aarhus" />
 	</p>
 
-	<div
-		class="flex flex-col gap-10 bg-ink p-(--gutter) text-button text-white sm:flex-row sm:justify-between md:py-12"
-	>
-		<nav aria-label="Footer">
-			<ul class="flex flex-col gap-6">
-				{#each links as link (link.href)}
-					<li><a href={link.href} class="underline-offset-4 hover:underline">{link.label}</a></li>
-				{/each}
-			</ul>
-		</nav>
-		<a
-			href="https://www.instagram.com/"
-			target="_blank"
-			rel="noopener noreferrer"
-			class="self-start underline-offset-4 hover:underline"
-		>
-			Add Us on INSTAGRAM
-		</a>
+	<div class="bg-ink p-(--gutter) text-button text-white md:py-12">
+		<div class="container-content flex flex-col gap-10 sm:flex-row sm:justify-between">
+			<nav aria-label="Footer">
+				<ul class="flex flex-col gap-6">
+					{#each links as link (link.href)}
+						<li><a href={link.href} class="underline-offset-4 hover:underline">{link.label}</a></li>
+					{/each}
+				</ul>
+			</nav>
+			<a
+				href="https://www.instagram.com/"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="self-start underline-offset-4 hover:underline"
+			>
+				Add Us on INSTAGRAM
+			</a>
+		</div>
 	</div>
 </footer>

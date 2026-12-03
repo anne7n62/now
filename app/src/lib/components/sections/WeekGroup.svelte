@@ -9,11 +9,15 @@
 <section aria-labelledby="week-{week.key}">
 	<WeekHeader {week} />
 
-	<ul class="mx-(--gutter) border-x border-ink bg-white">
-		{#each week.events as event (event.id)}
-			<li class="scroll-mt-[calc(var(--header-h)+var(--toolbar-h))] *:transition-colors *:duration-700 last:*:border-b-0 target:*:bg-butter">
-				<EventRow {event} />
-			</li>
-		{/each}
-	</ul>
+	<div class="px-(--gutter)">
+		<ul class="container-content border-x border-ink bg-white">
+			{#each week.events as event (event.id)}
+				<li
+					class="scroll-mt-[calc(var(--header-h)+var(--toolbar-h))] *:transition-colors *:duration-700 last:*:border-b-0 target:*:bg-butter"
+				>
+					<EventRow {event} />
+				</li>
+			{/each}
+		</ul>
+	</div>
 </section>

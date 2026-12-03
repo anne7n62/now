@@ -67,29 +67,31 @@
 	<section
 		id="big-events"
 		aria-labelledby="big-events-heading"
-		class="flex scroll-mt-(--header-h) flex-col gap-6 px-(--gutter) py-16 lg:py-24"
+		class="scroll-mt-(--header-h) px-(--gutter) py-16 lg:py-24"
 	>
-		<div class="flex flex-wrap items-end justify-between gap-6">
-			<h2 id="big-events-heading" class="flex flex-col items-start gap-3">
-				<span class="text-h2">Let’s plan <span class="font-serif font-normal">some</span></span>
-				<BigPlansBadge />
-			</h2>
-			<p class="flex flex-col pb-2">
-				<span class="text-eyebrow">Curated events</span>
-				<span class="text-meta">special picks by now</span>
-			</p>
-		</div>
+		<div class="container-content flex flex-col gap-6">
+			<div class="flex flex-wrap items-end justify-between gap-6">
+				<h2 id="big-events-heading" class="flex flex-col items-start gap-3">
+					<span class="text-h2">Let’s plan <span class="font-serif font-normal">some</span></span>
+					<BigPlansBadge />
+				</h2>
+				<p class="flex flex-col pb-2">
+					<span class="text-eyebrow">Curated events</span>
+					<span class="text-meta">special picks by now</span>
+				</p>
+			</div>
 
-		<ul
-			{@attach followPointer}
-			class="grid cursor-none border-t border-l border-ink sm:grid-cols-2 lg:grid-cols-4 [&_a]:cursor-none"
-		>
-			{#each events.slice(0, 8) as event (event.id)}
-				<li class="border-r border-b border-ink">
-					<CuratedEventCard {event} />
-				</li>
-			{/each}
-		</ul>
+			<ul
+				{@attach followPointer}
+				class="grid cursor-none border-t border-l border-ink sm:grid-cols-2 lg:grid-cols-4 [&_a]:cursor-none"
+			>
+				{#each events.slice(0, 12) as event (event.id)}
+					<li class="border-r border-b border-ink">
+						<CuratedEventCard {event} />
+					</li>
+				{/each}
+			</ul>
+		</div>
 
 		<div
 			bind:this={eye}

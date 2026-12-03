@@ -24,27 +24,33 @@
 <!-- /***/ WEEK FILTERS **/ -->
 <div
 	bind:offsetHeight={height}
-	class="sticky top-[calc(var(--header-h)-1px)] z-20 -mb-px flex flex-col gap-3 border-y border-ink bg-sage px-(--gutter) py-3 lg:flex-row lg:items-center lg:justify-between"
+	class="sticky top-[calc(var(--header-h)-1px)] z-20 -mb-px border-y border-ink bg-sage px-(--gutter) py-3"
 >
-	<div role="group" aria-labelledby="week-filter-label" class="flex flex-wrap items-center gap-2.5">
-		<span id="week-filter-label" class="text-filter">Weekly filters:</span>
+	<div class="container-content flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+		<div
+			role="group"
+			aria-labelledby="week-filter-label"
+			class="flex flex-wrap items-center gap-2.5"
+		>
+			<span id="week-filter-label" class="text-filter">Weekly filters:</span>
 
-		<WeekFilter
-			label="All weeks"
-			active={selectedWeek === null}
-			onclick={() => (selectedWeek = null)}
-		/>
-		{#each allWeeks as week (week.key)}
 			<WeekFilter
-				label="Week {week.week}"
-				active={selectedWeek === week.week}
-				onclick={() => (selectedWeek = week.week)}
+				label="All weeks"
+				active={selectedWeek === null}
+				onclick={() => (selectedWeek = null)}
 			/>
-		{/each}
-	</div>
+			{#each allWeeks as week (week.key)}
+				<WeekFilter
+					label="Week {week.week}"
+					active={selectedWeek === week.week}
+					onclick={() => (selectedWeek = week.week)}
+				/>
+			{/each}
+		</div>
 
-	<div class="flex flex-wrap items-center gap-2.5">
-		<TypeFilter {categories} bind:value={selectedCategory} />
-		<SearchField bind:value={search} />
+		<div class="flex flex-wrap items-center gap-2.5">
+			<TypeFilter {categories} bind:value={selectedCategory} />
+			<SearchField bind:value={search} />
+		</div>
 	</div>
 </div>
