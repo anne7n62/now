@@ -1,17 +1,16 @@
 <!--
-	Editorial-cover: avishoved (hvad, hvilken udgave, hvilke datoer), overskrift og
-	starten af editor's note til venstre, coverfoto ud til kanten til højre.
+	Editorial-cover
 -->
 <script lang="ts">
 	import { ArrowDown } from '@lucide/svelte';
 	import { formatWeeksRange } from '#lib/utils/dates.js';
-	import { toParagraphs } from '#lib/utils/text.js';
 	import type { Editorial } from '#lib/types.js';
 
 	let { editorial }: { editorial: Editorial } = $props();
 
+	//datoerne for hvornår dette editorial nummer gælder fra og til.
 	const dates = $derived(formatWeeksRange(editorial.year, editorial.weeks));
-	const lede = $derived(toParagraphs(editorial.intro)[0] ?? '');
+	const lede = $derived(editorial.lede);
 </script>
 
 <section class="grid dashed-b lg:grid-cols-[52fr_48fr]">
@@ -49,8 +48,10 @@
 			src={editorial.coverImage.src}
 			alt={editorial.coverImage.alt}
 			width={editorial.coverImage.width}
+			//så browser ved hvad forventet billedstr er
 			height={editorial.coverImage.height}
 			fetchpriority="high"
+			//hent billedet før alt andet
 			class="aspect-square size-full object-cover lg:aspect-auto"
 		/>
 		{#if editorial.coverCaption || editorial.coverImage.copyright}
