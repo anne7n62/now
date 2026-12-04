@@ -6,9 +6,11 @@
 	import CityMoment from '#lib/components/sections/CityMoment.svelte';
 	import FeatureBlock from '#lib/components/sections/FeatureBlock.svelte';
 	import ManifestoBlock from '#lib/components/sections/ManifestoBlock.svelte';
+	import SoundBlock from '#lib/components/sections/SoundBlock.svelte';
+	import QuestionBlock from '#lib/components/sections/QuestionBlock.svelte';
 	import type { PageProps } from './$types';
 
-	let { data }: PageProps = $props();
+	let { data, form }: PageProps = $props();
 
 	const editorial = $derived(data.editorial);
 </script>
@@ -20,10 +22,19 @@
 <main class="bg-white">
 	<CoverBlock {editorial} />
 	<EditorsNote text={editorial.intro} />
+
 	<CuratedEventsGrid events={editorial.curatedEvents} />
-	<QuoteBlock quote={editorial.localVoice} />
+
 	<CityMoment moment={editorial.cityMoment} />
-	<QuoteBlock quote={editorial.mission} />
+	<QuoteBlock quote={editorial.localVoice} />
+	{#if editorial.question}
+		<QuestionBlock question={editorial.question} answers={data.answers} {form} />
+	{/if}
+
 	<FeatureBlock spotlight={editorial.spotlight} />
+	{#if editorial.playlist}
+		<SoundBlock playlist={editorial.playlist} />
+	{/if}
+
 	<ManifestoBlock title={editorial.manifesto.title} text={editorial.manifesto.text} />
 </main>
