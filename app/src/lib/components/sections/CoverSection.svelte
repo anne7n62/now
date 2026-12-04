@@ -12,7 +12,7 @@
 		<h1 class="text-h1">
 			Aarhus <span class="font-serif font-normal">event calendar</span>
 			<br />
-			this is the <SpinningWord {words} />
+			This is the <SpinningWord {words} />
 		</h1>
 
 		<div class="flex flex-wrap items-end gap-[22px]">
