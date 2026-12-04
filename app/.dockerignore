@@ -1,0 +1,9 @@
+**/.env
+**/.git
+**/.vscode
+**/node_modules
+**/build
+**/.svelte-kit
+**/Dockerfile*
+**/compose.y*ml
+README.md
