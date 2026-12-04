@@ -24,18 +24,24 @@
 			{#if event.isNew}
 				<NewTag class="absolute -top-8 -left-12" />
 			{/if}
+			{#if event.soldOut}
+				<NewTag
+					label="Sold out"
+					background="var(--color-pink)"
+					rotate={12}
+					class="absolute -right-14 -bottom-6"
+				/>
+			{/if}
 		</div>
 	{/if}
 
 	<div class="mt-auto flex flex-col">
-		<p class="text-details">{event.category}</p>
-		<h3
-			class="mt-1 font-serif text-[clamp(1.75rem,2.4vw,36px)] leading-none tracking-[-0.04em] decoration-1 underline-offset-4 group-hover:underline"
-		>
+		<p class="text-details capitalize">{event.category}</p>
+		<h3>
 			{event.title}
 		</h3>
 		<p class="mt-8 flex justify-between gap-3 border-b border-ink pb-1">
-			<span class="lowercase">{weekday}</span>
+			<span>{weekday}</span>
 			<time datetime={event.date}>{range}</time>
 		</p>
 		<p class="mt-2">{event.venue}, {event.city}</p>
