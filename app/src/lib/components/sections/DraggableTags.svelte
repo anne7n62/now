@@ -2,16 +2,21 @@
 	import { onMount } from 'svelte';
 	import DraggableTag from '#lib/components/ui/DraggableTag.svelte';
 
-	let { bounds }: { bounds?: HTMLElement } = $props();
+	let { labels, bounds }: { labels: string[]; bounds?: HTMLElement } = $props();
 
-	// Positioner (% af sektionen) og rotation aflæst fra Figma
-	const tags = [
-		{ label: 'Try to drag me', left: 14, top: 22, rotate: -8 },
-		{ label: 'Stay tuned!', left: 43, top: 41, rotate: 13.8 },
-		{ label: 'Don’t be a stranger', left: 62, top: 16, rotate: 14.66 },
-		{ label: 'Coming soon', left: 12, top: 59, rotate: -12.98 },
-		{ label: 'Coming soon', left: 59, top: 66, rotate: -14.01 }
+	//placering af tags
+	const slots = [
+		{ left: 14, top: 22, rotate: -8 },
+		{ left: 43, top: 41, rotate: 13.8 },
+		{ left: 62, top: 16, rotate: 14.66 },
+		{ left: 12, top: 59, rotate: -12.98 },
+		{ left: 59, top: 66, rotate: -14.01 },
+		{ left: 32, top: 78, rotate: 7 }
 	];
+
+	const tags = $derived(
+		slots.slice(0, labels.length).map((slot, i) => ({ ...slot, label: labels[i] }))
+	);
 
 	const refs: HTMLElement[] = $state([]);
 
