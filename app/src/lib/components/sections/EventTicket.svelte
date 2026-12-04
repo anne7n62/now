@@ -3,6 +3,7 @@
 	import TicketFrame from '#lib/components/ui/TicketFrame.svelte';
 	import LinkButton from '#lib/components/ui/LinkButton.svelte';
 	import EventImage from '#lib/components/ui/EventImage.svelte';
+	import NewTag from '#lib/components/ui/NewTag.svelte';
 	import { formatLongDate } from '#lib/utils/dates.js';
 	import type { BigEvent } from '#lib/types.js';
 
@@ -31,7 +32,9 @@
 				</p>
 			</div>
 
-			{#if event.ticketUrl}
+			{#if event.soldOut}
+				<NewTag label="Sold out" background="var(--color-pink)" rotate={-6} />
+			{:else if event.ticketUrl}
 				<LinkButton href={event.ticketUrl} variant="primary">Get ticket</LinkButton>
 			{/if}
 		</div>
