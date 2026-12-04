@@ -71,12 +71,6 @@
 	padding-right: max(var(--gutter), (100vw - var(--content-max)) / 2);
 }
 
-/*
-	Stiplede linjer med samme streg som TicketFrame-rammen.
-	border-style: dashed kan ikke styre stregernes længde, så linjen tegnes som baggrund
-	i en gennemsigtig border – så ligger den uden for indholdet og bliver ikke dækket af fx billeder.
-*/
-
 @utility dashed-t {
 	border-top: var(--dash-width) solid transparent;
 	background-image: var(--dash-line);
@@ -104,7 +98,7 @@
 	background-origin: border-box;
 }
 
-/* Tekststile fra Figma – navngivet som i designet */
+/* FONTSTLES */
 @utility text-h1 {
 	font-family: var(--font-sans);
 	font-weight: 700;
@@ -169,7 +163,7 @@
 @utility text-meta {
 	font-family: var(--font-sans);
 	font-weight: 400;
-	font-size: 10px;
+	font-size: 12px;
 	line-height: 14px;
 }
 
