@@ -2,6 +2,217 @@ version: 1
 directus: 12.8.0
 vendor: postgres
 collections:
+  - collection: Editorial
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      check_filter: null
+      collapse: open
+      collection: Editorial
+      color: null
+      display_template: null
+      group: null
+      hidden: false
+      icon: folder
+      item_duplication_fields: null
+      note: null
+      preview_url: null
+      singleton: false
+      sort: 3
+      sort_field: null
+      translations: null
+      unarchive_value: null
+  - collection: Frontpage
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      check_filter: null
+      collapse: open
+      collection: Frontpage
+      color: null
+      display_template: null
+      group: null
+      hidden: false
+      icon: folder
+      item_duplication_fields: null
+      note: null
+      preview_url: null
+      singleton: false
+      sort: 1
+      sort_field: null
+      translations: null
+      unarchive_value: null
+  - collection: big_events
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: status
+      archive_value: archived
+      check_filter: null
+      collapse: open
+      collection: big_events
+      color: null
+      display_template: "{{title}}"
+      group: Editorial
+      hidden: false
+      icon: star
+      item_duplication_fields: null
+      note: >-
+        Big events with their own page under /editorial/events/…. The next
+        upcoming published events are shown automatically in "Let’s plan some
+        BIG plans" on Editorial.
+      preview_url: null
+      singleton: false
+      sort: 10
+      sort_field: null
+      translations:
+        - language: en-US
+          translation: Big Events
+        - language: da-DK
+          translation: Big Events
+      unarchive_value: draft
+    schema:
+      name: big_events
+  - collection: big_events_blocks
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      check_filter: null
+      collapse: open
+      collection: big_events_blocks
+      color: null
+      display_template: null
+      group: null
+      hidden: true
+      icon: import_export
+      item_duplication_fields: null
+      note: null
+      preview_url: null
+      singleton: false
+      sort: null
+      sort_field: null
+      translations: null
+      unarchive_value: null
+    schema:
+      name: big_events_blocks
+  - collection: block_button
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      check_filter: null
+      collapse: open
+      collection: block_button
+      color: null
+      display_template: null
+      group: null
+      hidden: true
+      icon: smart_button
+      item_duplication_fields: null
+      note: null
+      preview_url: null
+      singleton: false
+      sort: null
+      sort_field: null
+      translations:
+        - language: en-US
+          translation: Button
+        - language: da-DK
+          translation: Button
+      unarchive_value: null
+    schema:
+      name: block_button
+  - collection: block_image
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      check_filter: null
+      collapse: open
+      collection: block_image
+      color: null
+      display_template: null
+      group: null
+      hidden: true
+      icon: image
+      item_duplication_fields: null
+      note: null
+      preview_url: null
+      singleton: false
+      sort: null
+      sort_field: null
+      translations:
+        - language: en-US
+          translation: Image
+        - language: da-DK
+          translation: Image
+      unarchive_value: null
+    schema:
+      name: block_image
+  - collection: block_quote
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      check_filter: null
+      collapse: open
+      collection: block_quote
+      color: null
+      display_template: null
+      group: null
+      hidden: true
+      icon: format_quote
+      item_duplication_fields: null
+      note: null
+      preview_url: null
+      singleton: false
+      sort: null
+      sort_field: null
+      translations:
+        - language: en-US
+          translation: Quote
+        - language: da-DK
+          translation: Quote
+      unarchive_value: null
+    schema:
+      name: block_quote
+  - collection: block_richtext
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      check_filter: null
+      collapse: open
+      collection: block_richtext
+      color: null
+      display_template: null
+      group: null
+      hidden: true
+      icon: notes
+      item_duplication_fields: null
+      note: null
+      preview_url: null
+      singleton: false
+      sort: null
+      sort_field: null
+      translations:
+        - language: en-US
+          translation: Text
+        - language: da-DK
+          translation: Text
+      unarchive_value: null
+    schema:
+      name: block_richtext
   - collection: categories
     meta:
       accountability: all
@@ -13,20 +224,20 @@ collections:
       collection: categories
       color: null
       display_template: "{{name}}"
-      group: null
+      group: settings
       hidden: false
       icon: label
       item_duplication_fields: null
       note: null
       preview_url: null
       singleton: false
-      sort: null
+      sort: 2
       sort_field: sort
       translations: null
       unarchive_value: null
     schema:
       name: categories
-  - collection: submissions
+  - collection: editorial_city_moment
     meta:
       accountability: all
       archive_app_filter: true
@@ -34,22 +245,426 @@ collections:
       archive_value: null
       check_filter: null
       collapse: open
-      collection: submissions
+      collection: editorial_city_moment
       color: null
-      display_template: "{{event_name}}"
+      display_template: null
+      group: Editorial
+      hidden: false
+      icon: photo_camera
+      item_duplication_fields: null
+      note: null
+      preview_url: null
+      singleton: true
+      sort: 3
+      sort_field: null
+      translations:
+        - language: en-US
+          translation: City Moment
+        - language: da-DK
+          translation: City Moment
+      unarchive_value: null
+    schema:
+      name: editorial_city_moment
+  - collection: editorial_cover
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      check_filter: null
+      collapse: open
+      collection: editorial_cover
+      color: null
+      display_template: null
+      group: Editorial
+      hidden: false
+      icon: newspaper
+      item_duplication_fields: null
+      note: "Top of Editorial: number, weeks, heading, text and cover image"
+      preview_url: null
+      singleton: true
+      sort: 1
+      sort_field: null
+      translations:
+        - language: en-US
+          translation: Cover
+        - language: da-DK
+          translation: Cover
+      unarchive_value: null
+    schema:
+      name: editorial_cover
+  - collection: editorial_feature
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      check_filter: null
+      collapse: open
+      collection: editorial_feature
+      color: null
+      display_template: null
+      group: Editorial
+      hidden: false
+      icon: person
+      item_duplication_fields: null
+      note: The portrait, e.g. "Artist of the season"
+      preview_url: null
+      singleton: true
+      sort: 7
+      sort_field: null
+      translations:
+        - language: en-US
+          translation: Meet …
+        - language: da-DK
+          translation: Meet …
+      unarchive_value: null
+    schema:
+      name: editorial_feature
+  - collection: editorial_local_voice
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      check_filter: null
+      collapse: open
+      collection: editorial_local_voice
+      color: null
+      display_template: null
+      group: Editorial
+      hidden: false
+      icon: record_voice_over
+      item_duplication_fields: null
+      note: null
+      preview_url: null
+      singleton: true
+      sort: 4
+      sort_field: null
+      translations:
+        - language: en-US
+          translation: Local Voice
+        - language: da-DK
+          translation: Local Voice
+      unarchive_value: null
+    schema:
+      name: editorial_local_voice
+  - collection: editorial_manifesto
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      check_filter: null
+      collapse: open
+      collection: editorial_manifesto
+      color: null
+      display_template: null
+      group: Editorial
+      hidden: false
+      icon: campaign
+      item_duplication_fields: null
+      note: null
+      preview_url: null
+      singleton: true
+      sort: 9
+      sort_field: null
+      translations:
+        - language: en-US
+          translation: Manifesto
+        - language: da-DK
+          translation: Manifesto
+      unarchive_value: null
+    schema:
+      name: editorial_manifesto
+  - collection: editorial_note
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      check_filter: null
+      collapse: open
+      collection: editorial_note
+      color: null
+      display_template: null
+      group: Editorial
+      hidden: false
+      icon: edit_note
+      item_duplication_fields: null
+      note: null
+      preview_url: null
+      singleton: true
+      sort: 2
+      sort_field: null
+      translations:
+        - language: en-US
+          translation: Editor’s Note
+        - language: da-DK
+          translation: Editor’s Note
+      unarchive_value: null
+    schema:
+      name: editorial_note
+  - collection: editorial_question
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      check_filter: null
+      collapse: open
+      collection: editorial_question
+      color: null
+      display_template: null
+      group: Editorial
+      hidden: false
+      icon: help
+      item_duplication_fields: null
+      note: Answers are in Reader Answers. Only approved answers are shown.
+      preview_url: null
+      singleton: true
+      sort: 5
+      sort_field: null
+      translations:
+        - language: en-US
+          translation: Question of the Month
+        - language: da-DK
+          translation: Question of the Month
+      unarchive_value: null
+    schema:
+      name: editorial_question
+  - collection: editorial_sound
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      check_filter: null
+      collapse: open
+      collection: editorial_sound
+      color: null
+      display_template: null
+      group: Editorial
+      hidden: false
+      icon: graphic_eq
+      item_duplication_fields: null
+      note: null
+      preview_url: null
+      singleton: true
+      sort: 8
+      sort_field: null
+      translations:
+        - language: en-US
+          translation: Sound of the Issue
+        - language: da-DK
+          translation: Sound of the Issue
+      unarchive_value: null
+    schema:
+      name: editorial_sound
+  - collection: event_submissions
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      check_filter: null
+      collapse: open
+      collection: event_submissions
+      color: null
+      display_template: "{{title}} · {{start_date}}"
       group: null
       hidden: false
       icon: inbox
       item_duplication_fields: null
-      note: Indsendt via "Add event"-formularen
+      note: Sent via the "Add event" form
       preview_url: null
       singleton: false
-      sort: null
+      sort: 5
       sort_field: null
       translations: null
       unarchive_value: null
     schema:
-      name: submissions
+      name: event_submissions
+  - collection: frontpage_add_event
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      check_filter: null
+      collapse: open
+      collection: frontpage_add_event
+      color: null
+      display_template: null
+      group: Frontpage
+      hidden: false
+      icon: add_circle
+      item_duplication_fields: null
+      note: The ticket below the calendar that sends people to the Add Event form
+      preview_url: null
+      singleton: true
+      sort: 3
+      sort_field: null
+      translations:
+        - language: en-US
+          translation: Add Event
+        - language: da-DK
+          translation: Add Event
+      unarchive_value: null
+    schema:
+      name: frontpage_add_event
+  - collection: frontpage_announcement
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      check_filter: null
+      collapse: open
+      collection: frontpage_announcement
+      color: null
+      display_template: null
+      group: Frontpage
+      hidden: false
+      icon: campaign
+      item_duplication_fields: null
+      note: The blue section at the bottom of the front page with the oval tags
+      preview_url: null
+      singleton: true
+      sort: 4
+      sort_field: null
+      translations:
+        - language: en-US
+          translation: Announcement
+        - language: da-DK
+          translation: Announcement
+      unarchive_value: null
+    schema:
+      name: frontpage_announcement
+  - collection: frontpage_cover
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      check_filter: null
+      collapse: open
+      collection: frontpage_cover
+      color: null
+      display_template: null
+      group: Frontpage
+      hidden: false
+      icon: autorenew
+      item_duplication_fields: null
+      note: The words spinning in the front page heading
+      preview_url: null
+      singleton: true
+      sort: 1
+      sort_field: null
+      translations: null
+      unarchive_value: null
+    schema:
+      name: frontpage_cover
+  - collection: images
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      check_filter: null
+      collapse: open
+      collection: images
+      color: null
+      display_template: "{{alt}}"
+      group: null
+      hidden: false
+      icon: null
+      item_duplication_fields: null
+      note: null
+      preview_url: null
+      singleton: false
+      sort: 6
+      sort_field: null
+      translations: null
+      unarchive_value: null
+    schema:
+      name: images
+  - collection: reader_answers
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      check_filter: null
+      collapse: open
+      collection: reader_answers
+      color: null
+      display_template: "{{answer}}"
+      group: Editorial
+      hidden: false
+      icon: forum
+      item_duplication_fields: null
+      note: >-
+        Readers’ answers to the question of the month. Only "approved" is shown
+        on Editorial.
+      preview_url: null
+      singleton: false
+      sort: 6
+      sort_field: null
+      translations: null
+      unarchive_value: null
+    schema:
+      name: reader_answers
+  - collection: settings
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      check_filter: null
+      collapse: open
+      collection: settings
+      color: null
+      display_template: null
+      group: null
+      hidden: false
+      icon: folder
+      item_duplication_fields: null
+      note: null
+      preview_url: null
+      singleton: false
+      sort: 4
+      sort_field: null
+      translations: null
+      unarchive_value: null
+  - collection: site_settings
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      check_filter: null
+      collapse: open
+      collection: site_settings
+      color: null
+      display_template: null
+      group: settings
+      hidden: false
+      icon: tune
+      item_duplication_fields: null
+      note: null
+      preview_url: null
+      singleton: true
+      sort: 0
+      sort_field: null
+      translations:
+        - language: en-US
+          translation: Site Settings
+        - language: da-DK
+          translation: Site Settings
+      unarchive_value: null
+    schema:
+      name: site_settings
   - collection: venues
     meta:
       accountability: all
@@ -61,14 +676,14 @@ collections:
       collection: venues
       color: null
       display_template: "{{name}}"
-      group: null
+      group: settings
       hidden: false
       icon: location_on
       item_duplication_fields: null
       note: null
       preview_url: null
       singleton: false
-      sort: null
+      sort: 1
       sort_field: sort
       translations: null
       unarchive_value: null
@@ -85,14 +700,14 @@ collections:
       collection: weekly_events
       color: null
       display_template: "{{title}}"
-      group: null
+      group: Frontpage
       hidden: false
       icon: calendar_view_week
       item_duplication_fields: null
-      note: Events i ugekalenderen på forsiden
+      note: Events in the weekly calendar on the front page
       preview_url: null
       singleton: false
-      sort: null
+      sort: 2
       sort_field: null
       translations: null
       unarchive_value: draft
@@ -116,13 +731,1413 @@ collections:
       note: null
       preview_url: null
       singleton: false
-      sort: null
+      sort: 2
       sort_field: null
       translations: null
       unarchive_value: null
     schema:
       name: weekly_events_categories
 fields:
+  - collection: big_events
+    field: about
+    type: text
+    meta:
+      collection: big_events
+      conditions: null
+      display: null
+      display_options: null
+      field: about
+      group: null
+      hidden: false
+      interface: input-multiline
+      note: An empty line starts a new paragraph.
+      options:
+        trim: true
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: about
+      table: big_events
+      data_type: text
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: big_events
+    field: about_heading
+    type: string
+    meta:
+      collection: big_events
+      conditions: null
+      display: null
+      display_options: null
+      field: about_heading
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        placeholder: About the band
+        softLength: 40
+        trim: true
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations:
+        - language: en-US
+          translation: About heading
+        - language: da-DK
+          translation: About heading
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: about_heading
+      table: big_events
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: big_events
+    field: blocks
+    type: alias
+    meta:
+      collection: big_events
+      conditions: null
+      display: null
+      display_options: null
+      field: blocks
+      group: null
+      hidden: false
+      interface: list-m2a
+      note: "Extra content below the text: text, quote, image or button."
+      options: null
+      readonly: false
+      required: false
+      sort: null
+      special:
+        - m2a
+      translations:
+        - language: en-US
+          translation: Content blocks
+        - language: da-DK
+          translation: Content blocks
+      validation: null
+      validation_message: null
+      width: full
+  - collection: big_events
+    field: category
+    type: uuid
+    meta:
+      collection: big_events
+      conditions: null
+      display: null
+      display_options: null
+      field: category
+      group: null
+      hidden: false
+      interface: select-dropdown-m2o
+      note: null
+      options:
+        template: "{{name}}"
+      readonly: false
+      required: true
+      sort: null
+      special:
+        - m2o
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: category
+      table: big_events
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: categories
+      foreign_key_column: id
+  - collection: big_events
+    field: date_created
+    type: timestamp
+    meta:
+      collection: big_events
+      conditions: null
+      display: null
+      display_options: null
+      field: date_created
+      group: null
+      hidden: true
+      interface: datetime
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: null
+      special:
+        - date-created
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: date_created
+      table: big_events
+      data_type: timestamp with time zone
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: big_events
+    field: end_date
+    type: date
+    meta:
+      collection: big_events
+      conditions: null
+      display: null
+      display_options: null
+      field: end_date
+      group: null
+      hidden: false
+      interface: datetime
+      note: Only if the event runs over several days.
+      options: null
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations:
+        - language: en-US
+          translation: End date
+        - language: da-DK
+          translation: End date
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: end_date
+      table: big_events
+      data_type: date
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: big_events
+    field: id
+    type: uuid
+    meta:
+      collection: big_events
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: null
+      special:
+        - uuid
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: big_events
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: true
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: big_events
+    field: image
+    type: uuid
+    meta:
+      collection: big_events
+      conditions: null
+      display: null
+      display_options: null
+      field: image
+      group: null
+      hidden: false
+      interface: select-dropdown-m2o
+      note: Pick an image, or create a new one with alt text and copyright.
+      options:
+        template: "{{alt}}"
+      readonly: false
+      required: false
+      sort: null
+      special:
+        - m2o
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: image
+      table: big_events
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: images
+      foreign_key_column: id
+  - collection: big_events
+    field: is_new
+    type: boolean
+    meta:
+      collection: big_events
+      conditions: null
+      display: null
+      display_options: null
+      field: is_new
+      group: null
+      hidden: false
+      interface: boolean
+      note: Shows the "New" badge on the card.
+      options:
+        label: New
+      readonly: false
+      required: false
+      sort: null
+      special:
+        - cast-boolean
+      translations:
+        - language: en-US
+          translation: New
+        - language: da-DK
+          translation: New
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: is_new
+      table: big_events
+      data_type: boolean
+      default_value: false
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: big_events
+    field: links
+    type: json
+    meta:
+      collection: big_events
+      conditions: null
+      display: null
+      display_options: null
+      field: links
+      group: null
+      hidden: false
+      interface: list
+      note: Max 3 links.
+      options:
+        addLabel: Add link
+        fields:
+          - field: label
+            name: Text
+            type: string
+            meta:
+              field: label
+              type: string
+              interface: input
+              required: true
+              width: half
+              options:
+                softLength: 30
+                placeholder: Instagram
+                trim: true
+          - field: url
+            name: Link
+            type: string
+            meta:
+              field: url
+              type: string
+              interface: input
+              required: true
+              width: half
+              options:
+                placeholder: https://
+                trim: true
+        limit: 3
+        template: "{{label}}"
+      readonly: false
+      required: false
+      sort: null
+      special:
+        - cast-json
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: links
+      table: big_events
+      data_type: json
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: big_events
+    field: slug
+    type: string
+    meta:
+      collection: big_events
+      conditions: null
+      display: null
+      display_options: null
+      field: slug
+      group: null
+      hidden: false
+      interface: input
+      note: >-
+        The address: /editorial/events/[slug]. Lowercase letters, numbers and
+        hyphens only, e.g. "ponny". Don’t change it once the event has been
+        shared.
+      options:
+        placeholder: ponny
+        slug: true
+        trim: true
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: slug
+      table: big_events
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: true
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: big_events
+    field: sold_out
+    type: boolean
+    meta:
+      collection: big_events
+      conditions: null
+      display: null
+      display_options: null
+      field: sold_out
+      group: null
+      hidden: false
+      interface: boolean
+      note: Shows the "Sold out" badge and hides the ticket button.
+      options:
+        label: Sold out
+      readonly: false
+      required: false
+      sort: null
+      special:
+        - cast-boolean
+      translations:
+        - language: en-US
+          translation: Sold out
+        - language: da-DK
+          translation: Sold out
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: sold_out
+      table: big_events
+      data_type: boolean
+      default_value: false
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: big_events
+    field: start_date
+    type: timestamp
+    meta:
+      collection: big_events
+      conditions: null
+      display: null
+      display_options: null
+      field: start_date
+      group: null
+      hidden: false
+      interface: datetime
+      note: null
+      options: null
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations:
+        - language: en-US
+          translation: Start
+        - language: da-DK
+          translation: Start
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: start_date
+      table: big_events
+      data_type: timestamp with time zone
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: big_events
+    field: status
+    type: string
+    meta:
+      collection: big_events
+      conditions: null
+      display: null
+      display_options: null
+      field: status
+      group: null
+      hidden: false
+      interface: select-dropdown
+      note: null
+      options:
+        choices:
+          - text: Published
+            value: published
+          - text: Draft
+            value: draft
+          - text: Archived
+            value: archived
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: status
+      table: big_events
+      data_type: character varying
+      default_value: draft
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: big_events
+    field: ticket_url
+    type: string
+    meta:
+      collection: big_events
+      conditions: null
+      display: null
+      display_options: null
+      field: ticket_url
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        placeholder: https://
+        trim: true
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations:
+        - language: en-US
+          translation: Ticket link
+        - language: da-DK
+          translation: Ticket link
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: ticket_url
+      table: big_events
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: big_events
+    field: title
+    type: string
+    meta:
+      collection: big_events
+      conditions: null
+      display: null
+      display_options: null
+      field: title
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        softLength: 60
+        trim: true
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: title
+      table: big_events
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: big_events
+    field: venue
+    type: uuid
+    meta:
+      collection: big_events
+      conditions: null
+      display: null
+      display_options: null
+      field: venue
+      group: null
+      hidden: false
+      interface: select-dropdown-m2o
+      note: null
+      options:
+        template: "{{name}}"
+      readonly: false
+      required: true
+      sort: null
+      special:
+        - m2o
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: venue
+      table: big_events
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: venues
+      foreign_key_column: id
+  - collection: big_events_blocks
+    field: big_events_id
+    type: uuid
+    meta:
+      collection: big_events_blocks
+      conditions: null
+      display: null
+      display_options: null
+      field: big_events_id
+      group: null
+      hidden: true
+      interface: null
+      note: null
+      options: null
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: big_events_id
+      table: big_events_blocks
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: big_events
+      foreign_key_column: id
+  - collection: big_events_blocks
+    field: collection
+    type: string
+    meta:
+      collection: big_events_blocks
+      conditions: null
+      display: null
+      display_options: null
+      field: collection
+      group: null
+      hidden: true
+      interface: null
+      note: null
+      options: null
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: collection
+      table: big_events_blocks
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: big_events_blocks
+    field: id
+    type: integer
+    meta:
+      collection: big_events_blocks
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: null
+      note: null
+      options: null
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: big_events_blocks
+      data_type: integer
+      default_value: nextval('big_events_blocks_id_seq'::regclass)
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: false
+      is_unique: true
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: true
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: big_events_blocks
+    field: item
+    type: string
+    meta:
+      collection: big_events_blocks
+      conditions: null
+      display: null
+      display_options: null
+      field: item
+      group: null
+      hidden: true
+      interface: null
+      note: null
+      options: null
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: item
+      table: big_events_blocks
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: big_events_blocks
+    field: sort
+    type: integer
+    meta:
+      collection: big_events_blocks
+      conditions: null
+      display: null
+      display_options: null
+      field: sort
+      group: null
+      hidden: true
+      interface: null
+      note: null
+      options: null
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: sort
+      table: big_events_blocks
+      data_type: integer
+      default_value: null
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: block_button
+    field: id
+    type: uuid
+    meta:
+      collection: block_button
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: null
+      special:
+        - uuid
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: block_button
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: true
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: block_button
+    field: label
+    type: string
+    meta:
+      collection: block_button
+      conditions: null
+      display: null
+      display_options: null
+      field: label
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        softLength: 40
+        trim: true
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: label
+      table: block_button
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: block_button
+    field: url
+    type: string
+    meta:
+      collection: block_button
+      conditions: null
+      display: null
+      display_options: null
+      field: url
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        placeholder: https://
+        trim: true
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: url
+      table: block_button
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: block_button
+    field: variant
+    type: string
+    meta:
+      collection: block_button
+      conditions: null
+      display: null
+      display_options: null
+      field: variant
+      group: null
+      hidden: false
+      interface: select-dropdown
+      note: null
+      options:
+        choices:
+          - text: Primary (black)
+            value: primary
+          - text: Secondary (white)
+            value: secondary
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: variant
+      table: block_button
+      data_type: character varying
+      default_value: secondary
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: block_image
+    field: caption
+    type: string
+    meta:
+      collection: block_image
+      conditions: null
+      display: null
+      display_options: null
+      field: caption
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        trim: true
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: caption
+      table: block_image
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: block_image
+    field: id
+    type: uuid
+    meta:
+      collection: block_image
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: null
+      special:
+        - uuid
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: block_image
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: true
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: block_image
+    field: image
+    type: uuid
+    meta:
+      collection: block_image
+      conditions: null
+      display: null
+      display_options: null
+      field: image
+      group: null
+      hidden: false
+      interface: select-dropdown-m2o
+      note: Pick an image, or create a new one with alt text and copyright.
+      options:
+        template: "{{alt}}"
+      readonly: false
+      required: true
+      sort: null
+      special:
+        - m2o
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: image
+      table: block_image
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: images
+      foreign_key_column: id
+  - collection: block_quote
+    field: author
+    type: string
+    meta:
+      collection: block_quote
+      conditions: null
+      display: null
+      display_options: null
+      field: author
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        trim: true
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: author
+      table: block_quote
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: block_quote
+    field: id
+    type: uuid
+    meta:
+      collection: block_quote
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: null
+      special:
+        - uuid
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: block_quote
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: true
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: block_quote
+    field: text
+    type: text
+    meta:
+      collection: block_quote
+      conditions: null
+      display: null
+      display_options: null
+      field: text
+      group: null
+      hidden: false
+      interface: input-multiline
+      note: null
+      options:
+        softLength: 200
+        trim: true
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: text
+      table: block_quote
+      data_type: text
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: block_richtext
+    field: html
+    type: text
+    meta:
+      collection: block_richtext
+      conditions: null
+      display: null
+      display_options: null
+      field: html
+      group: null
+      hidden: false
+      interface: input-rich-text-html
+      note: null
+      options:
+        toolbar:
+          - bold
+          - bullist
+          - h2
+          - h3
+          - italic
+          - link
+          - numlist
+          - removeformat
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations:
+        - language: en-US
+          translation: Text
+        - language: da-DK
+          translation: Text
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: html
+      table: block_richtext
+      data_type: text
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: block_richtext
+    field: id
+    type: uuid
+    meta:
+      collection: block_richtext
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: null
+      special:
+        - uuid
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: block_richtext
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: true
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
   - collection: categories
     field: id
     type: uuid
@@ -174,7 +2189,7 @@ fields:
       group: null
       hidden: false
       interface: input
-      note: Vises i filteret, fx "concert"
+      note: Shown in the filter, e.g. "concert"
       options: null
       readonly: false
       required: true
@@ -238,22 +2253,24 @@ fields:
       has_auto_increment: false
       foreign_key_table: null
       foreign_key_column: null
-  - collection: submissions
-    field: about
+  - collection: editorial_city_moment
+    field: caption
     type: text
     meta:
-      collection: submissions
+      collection: editorial_city_moment
       conditions: null
       display: null
       display_options: null
-      field: about
+      field: caption
       group: null
       hidden: false
       interface: input-multiline
       note: null
-      options: null
+      options:
+        softLength: 200
+        trim: true
       readonly: false
-      required: false
+      required: true
       sort: null
       special: null
       translations: null
@@ -261,8 +2278,8 @@ fields:
       validation_message: null
       width: full
     schema:
-      name: about
-      table: submissions
+      name: caption
+      table: editorial_city_moment
       data_type: text
       default_value: null
       max_length: null
@@ -276,18 +2293,1591 @@ fields:
       has_auto_increment: false
       foreign_key_table: null
       foreign_key_column: null
-  - collection: submissions
-    field: date
-    type: date
+  - collection: editorial_city_moment
+    field: id
+    type: integer
     meta:
-      collection: submissions
+      collection: editorial_city_moment
       conditions: null
       display: null
       display_options: null
-      field: date
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: editorial_city_moment
+      data_type: integer
+      default_value: nextval('editorial_city_moment_id_seq'::regclass)
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: false
+      is_unique: true
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: true
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_city_moment
+    field: image
+    type: uuid
+    meta:
+      collection: editorial_city_moment
+      conditions: null
+      display: null
+      display_options: null
+      field: image
       group: null
       hidden: false
-      interface: datetime
+      interface: select-dropdown-m2o
+      note: Pick an image, or create a new one with alt text and copyright.
+      options:
+        template: "{{alt}}"
+      readonly: false
+      required: true
+      sort: null
+      special:
+        - m2o
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: image
+      table: editorial_city_moment
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: images
+      foreign_key_column: id
+  - collection: editorial_cover
+    field: caption
+    type: string
+    meta:
+      collection: editorial_cover
+      conditions: null
+      display: null
+      display_options: null
+      field: caption
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        placeholder: The local band @de4maver
+        softLength: 60
+        trim: true
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: caption
+      table: editorial_cover
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_cover
+    field: id
+    type: integer
+    meta:
+      collection: editorial_cover
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: editorial_cover
+      data_type: integer
+      default_value: nextval('editorial_cover_id_seq'::regclass)
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: false
+      is_unique: true
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: true
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_cover
+    field: image
+    type: uuid
+    meta:
+      collection: editorial_cover
+      conditions: null
+      display: null
+      display_options: null
+      field: image
+      group: null
+      hidden: false
+      interface: select-dropdown-m2o
+      note: Pick an image, or create a new one with alt text and copyright.
+      options:
+        template: "{{alt}}"
+      readonly: false
+      required: true
+      sort: null
+      special:
+        - m2o
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: image
+      table: editorial_cover
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: images
+      foreign_key_column: id
+  - collection: editorial_cover
+    field: issue
+    type: integer
+    meta:
+      collection: editorial_cover
+      conditions: null
+      display: null
+      display_options: null
+      field: issue
+      group: null
+      hidden: false
+      interface: input
+      note: >-
+        Shown as "No 2". A new number means a new question: answers belong to
+        the number.
+      options:
+        min: 1
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations:
+        - language: en-US
+          translation: Issue number
+        - language: da-DK
+          translation: Issue number
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: issue
+      table: editorial_cover
+      data_type: integer
+      default_value: null
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_cover
+    field: lede
+    type: text
+    meta:
+      collection: editorial_cover
+      conditions: null
+      display: null
+      display_options: null
+      field: lede
+      group: null
+      hidden: false
+      interface: input-multiline
+      note: Short text below the heading. Max 4 lines are shown.
+      options:
+        softLength: 240
+        trim: true
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations:
+        - language: en-US
+          translation: Intro
+        - language: da-DK
+          translation: Intro
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: lede
+      table: editorial_cover
+      data_type: text
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_cover
+    field: title
+    type: string
+    meta:
+      collection: editorial_cover
+      conditions: null
+      display: null
+      display_options: null
+      field: title
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        softLength: 30
+        trim: true
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: title
+      table: editorial_cover
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_cover
+    field: title_accent
+    type: string
+    meta:
+      collection: editorial_cover
+      conditions: null
+      display: null
+      display_options: null
+      field: title_accent
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        softLength: 40
+        trim: true
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations:
+        - language: en-US
+          translation: Title (serif)
+        - language: da-DK
+          translation: Title (serif)
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: title_accent
+      table: editorial_cover
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_cover
+    field: week_end
+    type: integer
+    meta:
+      collection: editorial_cover
+      conditions: null
+      display: null
+      display_options: null
+      field: week_end
+      group: null
+      hidden: false
+      interface: input
+      note: Shown as dates, e.g. "2–29 Nov".
+      options:
+        max: 53
+        min: 1
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations:
+        - language: en-US
+          translation: To week
+        - language: da-DK
+          translation: To week
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: week_end
+      table: editorial_cover
+      data_type: integer
+      default_value: null
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_cover
+    field: week_start
+    type: integer
+    meta:
+      collection: editorial_cover
+      conditions: null
+      display: null
+      display_options: null
+      field: week_start
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        max: 53
+        min: 1
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations:
+        - language: en-US
+          translation: From week
+        - language: da-DK
+          translation: From week
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: week_start
+      table: editorial_cover
+      data_type: integer
+      default_value: null
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_cover
+    field: year
+    type: integer
+    meta:
+      collection: editorial_cover
+      conditions: null
+      display: null
+      display_options: null
+      field: year
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        max: 2100
+        min: 2026
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: year
+      table: editorial_cover
+      data_type: integer
+      default_value: null
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_feature
+    field: button_label
+    type: string
+    meta:
+      collection: editorial_feature
+      conditions: null
+      display: null
+      display_options: null
+      field: button_label
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        softLength: 30
+        trim: true
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations:
+        - language: en-US
+          translation: Button text
+        - language: da-DK
+          translation: Button text
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: button_label
+      table: editorial_feature
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_feature
+    field: button_url
+    type: string
+    meta:
+      collection: editorial_feature
+      conditions: null
+      display: null
+      display_options: null
+      field: button_url
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        placeholder: https://
+        trim: true
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations:
+        - language: en-US
+          translation: Button link
+        - language: da-DK
+          translation: Button link
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: button_url
+      table: editorial_feature
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_feature
+    field: eyebrow
+    type: string
+    meta:
+      collection: editorial_feature
+      conditions: null
+      display: null
+      display_options: null
+      field: eyebrow
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        placeholder: Artist of the season
+        softLength: 30
+        trim: true
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations:
+        - language: en-US
+          translation: Small heading
+        - language: da-DK
+          translation: Small heading
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: eyebrow
+      table: editorial_feature
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_feature
+    field: handle
+    type: string
+    meta:
+      collection: editorial_feature
+      conditions: null
+      display: null
+      display_options: null
+      field: handle
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        placeholder: "@de4maver"
+        softLength: 30
+        trim: true
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: handle
+      table: editorial_feature
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_feature
+    field: id
+    type: integer
+    meta:
+      collection: editorial_feature
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: editorial_feature
+      data_type: integer
+      default_value: nextval('editorial_feature_id_seq'::regclass)
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: false
+      is_unique: true
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: true
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_feature
+    field: image
+    type: uuid
+    meta:
+      collection: editorial_feature
+      conditions: null
+      display: null
+      display_options: null
+      field: image
+      group: null
+      hidden: false
+      interface: select-dropdown-m2o
+      note: Pick an image, or create a new one with alt text and copyright.
+      options:
+        template: "{{alt}}"
+      readonly: false
+      required: true
+      sort: null
+      special:
+        - m2o
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: image
+      table: editorial_feature
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: images
+      foreign_key_column: id
+  - collection: editorial_feature
+    field: text
+    type: text
+    meta:
+      collection: editorial_feature
+      conditions: null
+      display: null
+      display_options: null
+      field: text
+      group: null
+      hidden: false
+      interface: input-multiline
+      note: An empty line starts a new paragraph.
+      options:
+        trim: true
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: text
+      table: editorial_feature
+      data_type: text
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_feature
+    field: title
+    type: string
+    meta:
+      collection: editorial_feature
+      conditions: null
+      display: null
+      display_options: null
+      field: title
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        placeholder: Meet DE4MAVER
+        softLength: 30
+        trim: true
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: title
+      table: editorial_feature
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_local_voice
+    field: author
+    type: string
+    meta:
+      collection: editorial_local_voice
+      conditions: null
+      display: null
+      display_options: null
+      field: author
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        softLength: 40
+        trim: true
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: author
+      table: editorial_local_voice
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_local_voice
+    field: heading
+    type: string
+    meta:
+      collection: editorial_local_voice
+      conditions: null
+      display: null
+      display_options: null
+      field: heading
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        placeholder: How would you describe
+        softLength: 30
+        trim: true
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: heading
+      table: editorial_local_voice
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_local_voice
+    field: heading_accent
+    type: string
+    meta:
+      collection: editorial_local_voice
+      conditions: null
+      display: null
+      display_options: null
+      field: heading_accent
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        placeholder: (Aarhus) 🫀 ?
+        softLength: 30
+        trim: true
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations:
+        - language: en-US
+          translation: Heading (serif)
+        - language: da-DK
+          translation: Heading (serif)
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: heading_accent
+      table: editorial_local_voice
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_local_voice
+    field: id
+    type: integer
+    meta:
+      collection: editorial_local_voice
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: editorial_local_voice
+      data_type: integer
+      default_value: nextval('editorial_local_voice_id_seq'::regclass)
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: false
+      is_unique: true
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: true
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_local_voice
+    field: quote
+    type: text
+    meta:
+      collection: editorial_local_voice
+      conditions: null
+      display: null
+      display_options: null
+      field: quote
+      group: null
+      hidden: false
+      interface: input-multiline
+      note: null
+      options:
+        softLength: 200
+        trim: true
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: quote
+      table: editorial_local_voice
+      data_type: text
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_manifesto
+    field: id
+    type: integer
+    meta:
+      collection: editorial_manifesto
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: editorial_manifesto
+      data_type: integer
+      default_value: nextval('editorial_manifesto_id_seq'::regclass)
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: false
+      is_unique: true
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: true
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_manifesto
+    field: text
+    type: text
+    meta:
+      collection: editorial_manifesto
+      conditions: null
+      display: null
+      display_options: null
+      field: text
+      group: null
+      hidden: false
+      interface: input-multiline
+      note: An empty line starts a new paragraph.
+      options:
+        trim: true
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: text
+      table: editorial_manifesto
+      data_type: text
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_manifesto
+    field: title
+    type: string
+    meta:
+      collection: editorial_manifesto
+      conditions: null
+      display: null
+      display_options: null
+      field: title
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        softLength: 30
+        trim: true
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: title
+      table: editorial_manifesto
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_note
+    field: id
+    type: integer
+    meta:
+      collection: editorial_note
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: editorial_note
+      data_type: integer
+      default_value: nextval('editorial_note_id_seq'::regclass)
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: false
+      is_unique: true
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: true
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_note
+    field: text
+    type: text
+    meta:
+      collection: editorial_note
+      conditions: null
+      display: null
+      display_options: null
+      field: text
+      group: null
+      hidden: false
+      interface: input-multiline
+      note: An empty line starts a new paragraph.
+      options:
+        trim: true
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: text
+      table: editorial_note
+      data_type: text
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_question
+    field: id
+    type: integer
+    meta:
+      collection: editorial_question
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: editorial_question
+      data_type: integer
+      default_value: nextval('editorial_question_id_seq'::regclass)
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: false
+      is_unique: true
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: true
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_question
+    field: question
+    type: string
+    meta:
+      collection: editorial_question
+      conditions: null
+      display: null
+      display_options: null
+      field: question
+      group: null
+      hidden: false
+      interface: input
+      note: Leave both fields empty to hide the section.
+      options:
+        placeholder: What does Aarhus
+        softLength: 30
+        trim: true
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: question
+      table: editorial_question
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_question
+    field: question_accent
+    type: string
+    meta:
+      collection: editorial_question
+      conditions: null
+      display: null
+      display_options: null
+      field: question_accent
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        placeholder: sound like right now?
+        softLength: 30
+        trim: true
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations:
+        - language: en-US
+          translation: Question (serif)
+        - language: da-DK
+          translation: Question (serif)
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: question_accent
+      table: editorial_question
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_sound
+    field: curator
+    type: string
+    meta:
+      collection: editorial_sound
+      conditions: null
+      display: null
+      display_options: null
+      field: curator
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        softLength: 40
+        trim: true
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations:
+        - language: en-US
+          translation: Picked by
+        - language: da-DK
+          translation: Picked by
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: curator
+      table: editorial_sound
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_sound
+    field: id
+    type: integer
+    meta:
+      collection: editorial_sound
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: editorial_sound
+      data_type: integer
+      default_value: nextval('editorial_sound_id_seq'::regclass)
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: false
+      is_unique: true
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: true
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_sound
+    field: picks
+    type: json
+    meta:
+      collection: editorial_sound
+      conditions: null
+      display: null
+      display_options: null
+      field: picks
+      group: null
+      hidden: false
+      interface: list
+      note: Max 3 short lines.
+      options:
+        addLabel: Add line
+        fields:
+          - field: text
+            name: Text
+            type: string
+            meta:
+              field: text
+              type: string
+              interface: input
+              required: true
+              width: full
+              options:
+                softLength: 80
+                trim: true
+        limit: 3
+        template: "{{text}}"
+      readonly: false
+      required: false
+      sort: null
+      special:
+        - cast-json
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: picks
+      table: editorial_sound
+      data_type: json
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_sound
+    field: spotify_url
+    type: string
+    meta:
+      collection: editorial_sound
+      conditions: null
+      display: null
+      display_options: null
+      field: spotify_url
+      group: null
+      hidden: false
+      interface: input
+      note: "Copy the link in Spotify: Share → Copy link."
+      options:
+        placeholder: https://open.spotify.com/playlist/…
+        trim: true
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations:
+        - language: en-US
+          translation: Spotify link
+        - language: da-DK
+          translation: Spotify link
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: spotify_url
+      table: editorial_sound
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: editorial_sound
+    field: title
+    type: string
+    meta:
+      collection: editorial_sound
+      conditions: null
+      display: null
+      display_options: null
+      field: title
+      group: null
+      hidden: false
+      interface: input
+      note: Leave title and link empty to hide the section.
+      options:
+        softLength: 50
+        trim: true
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: title
+      table: editorial_sound
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: event_submissions
+    field: category
+    type: string
+    meta:
+      collection: event_submissions
+      conditions: null
+      display: null
+      display_options: null
+      field: category
+      group: null
+      hidden: false
+      interface: input
       note: null
       options: null
       readonly: false
@@ -299,11 +3889,11 @@ fields:
       validation_message: null
       width: half
     schema:
-      name: date
-      table: submissions
-      data_type: date
+      name: category
+      table: event_submissions
+      data_type: character varying
       default_value: null
-      max_length: null
+      max_length: 255
       numeric_precision: null
       numeric_scale: null
       is_nullable: false
@@ -314,18 +3904,131 @@ fields:
       has_auto_increment: false
       foreign_key_table: null
       foreign_key_column: null
-  - collection: submissions
+  - collection: event_submissions
+    field: city
+    type: string
+    meta:
+      collection: event_submissions
+      conditions: null
+      display: null
+      display_options: null
+      field: city
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: city
+      table: event_submissions
+      data_type: character varying
+      default_value: null
+      max_length: 60
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: event_submissions
+    field: contact_email
+    type: string
+    meta:
+      collection: event_submissions
+      conditions: null
+      display: null
+      display_options: null
+      field: contact_email
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: contact_email
+      table: event_submissions
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: event_submissions
+    field: contact_name
+    type: string
+    meta:
+      collection: event_submissions
+      conditions: null
+      display: null
+      display_options: null
+      field: contact_name
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: contact_name
+      table: event_submissions
+      data_type: character varying
+      default_value: null
+      max_length: 100
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: event_submissions
     field: date_created
     type: timestamp
     meta:
-      collection: submissions
+      collection: event_submissions
       conditions: null
-      display: datetime
-      display_options:
-        relative: true
+      display: null
+      display_options: null
       field: date_created
       group: null
-      hidden: true
+      hidden: false
       interface: datetime
       note: null
       options: null
@@ -340,7 +4043,7 @@ fields:
       width: half
     schema:
       name: date_created
-      table: submissions
+      table: event_submissions
       data_type: timestamp with time zone
       default_value: null
       max_length: null
@@ -354,60 +4057,22 @@ fields:
       has_auto_increment: false
       foreign_key_table: null
       foreign_key_column: null
-  - collection: submissions
-    field: email
-    type: string
+  - collection: event_submissions
+    field: description
+    type: text
     meta:
-      collection: submissions
+      collection: event_submissions
       conditions: null
       display: null
       display_options: null
-      field: email
+      field: description
       group: null
       hidden: false
-      interface: input
+      interface: input-multiline
       note: null
       options: null
       readonly: false
-      required: true
-      sort: null
-      special: null
-      translations: null
-      validation: null
-      validation_message: null
-      width: half
-    schema:
-      name: email
-      table: submissions
-      data_type: character varying
-      default_value: null
-      max_length: 255
-      numeric_precision: null
-      numeric_scale: null
-      is_nullable: false
-      is_unique: false
-      is_primary_key: false
-      is_generated: false
-      generation_expression: null
-      has_auto_increment: false
-      foreign_key_table: null
-      foreign_key_column: null
-  - collection: submissions
-    field: event_name
-    type: string
-    meta:
-      collection: submissions
-      conditions: null
-      display: null
-      display_options: null
-      field: event_name
-      group: null
-      hidden: false
-      interface: input
-      note: null
-      options: null
-      readonly: false
-      required: true
+      required: false
       sort: null
       special: null
       translations: null
@@ -415,14 +4080,14 @@ fields:
       validation_message: null
       width: full
     schema:
-      name: event_name
-      table: submissions
-      data_type: character varying
+      name: description
+      table: event_submissions
+      data_type: text
       default_value: null
-      max_length: 255
+      max_length: null
       numeric_precision: null
       numeric_scale: null
-      is_nullable: false
+      is_nullable: true
       is_unique: false
       is_primary_key: false
       is_generated: false
@@ -430,11 +4095,49 @@ fields:
       has_auto_increment: false
       foreign_key_table: null
       foreign_key_column: null
-  - collection: submissions
+  - collection: event_submissions
+    field: external_url
+    type: string
+    meta:
+      collection: event_submissions
+      conditions: null
+      display: null
+      display_options: null
+      field: external_url
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: external_url
+      table: event_submissions
+      data_type: character varying
+      default_value: null
+      max_length: 2048
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: event_submissions
     field: id
     type: uuid
     meta:
-      collection: submissions
+      collection: event_submissions
       conditions: null
       display: null
       display_options: null
@@ -455,7 +4158,7 @@ fields:
       width: full
     schema:
       name: id
-      table: submissions
+      table: event_submissions
       data_type: uuid
       default_value: null
       max_length: null
@@ -469,56 +4172,18 @@ fields:
       has_auto_increment: false
       foreign_key_table: null
       foreign_key_column: null
-  - collection: submissions
-    field: link
-    type: string
+  - collection: event_submissions
+    field: start_date
+    type: timestamp
     meta:
-      collection: submissions
+      collection: event_submissions
       conditions: null
       display: null
       display_options: null
-      field: link
+      field: start_date
       group: null
       hidden: false
-      interface: input
-      note: null
-      options: null
-      readonly: false
-      required: false
-      sort: null
-      special: null
-      translations: null
-      validation: null
-      validation_message: null
-      width: half
-    schema:
-      name: link
-      table: submissions
-      data_type: character varying
-      default_value: null
-      max_length: 255
-      numeric_precision: null
-      numeric_scale: null
-      is_nullable: true
-      is_unique: false
-      is_primary_key: false
-      is_generated: false
-      generation_expression: null
-      has_auto_increment: false
-      foreign_key_table: null
-      foreign_key_column: null
-  - collection: submissions
-    field: location
-    type: string
-    meta:
-      collection: submissions
-      conditions: null
-      display: null
-      display_options: null
-      field: location
-      group: null
-      hidden: false
-      interface: input
+      interface: datetime
       note: null
       options: null
       readonly: false
@@ -530,11 +4195,11 @@ fields:
       validation_message: null
       width: half
     schema:
-      name: location
-      table: submissions
-      data_type: character varying
+      name: start_date
+      table: event_submissions
+      data_type: timestamp with time zone
       default_value: null
-      max_length: 255
+      max_length: null
       numeric_precision: null
       numeric_scale: null
       is_nullable: false
@@ -545,13 +4210,13 @@ fields:
       has_auto_increment: false
       foreign_key_table: null
       foreign_key_column: null
-  - collection: submissions
+  - collection: event_submissions
     field: status
     type: string
     meta:
-      collection: submissions
+      collection: event_submissions
       conditions: null
-      display: labels
+      display: null
       display_options: null
       field: status
       group: null
@@ -576,9 +4241,1083 @@ fields:
       width: half
     schema:
       name: status
-      table: submissions
+      table: event_submissions
       data_type: character varying
       default_value: new
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: event_submissions
+    field: title
+    type: string
+    meta:
+      collection: event_submissions
+      conditions: null
+      display: null
+      display_options: null
+      field: title
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: title
+      table: event_submissions
+      data_type: character varying
+      default_value: null
+      max_length: 80
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: event_submissions
+    field: venue
+    type: string
+    meta:
+      collection: event_submissions
+      conditions: null
+      display: null
+      display_options: null
+      field: venue
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: venue
+      table: event_submissions
+      data_type: character varying
+      default_value: null
+      max_length: 100
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: frontpage_add_event
+    field: button_label
+    type: string
+    meta:
+      collection: frontpage_add_event
+      conditions: null
+      display: null
+      display_options: null
+      field: button_label
+      group: null
+      hidden: false
+      interface: input
+      note: The button always links to /add-event.
+      options:
+        placeholder: Add your event
+        softLength: 24
+        trim: true
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations:
+        - language: en-US
+          translation: Button text
+        - language: da-DK
+          translation: Button text
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: button_label
+      table: frontpage_add_event
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: frontpage_add_event
+    field: id
+    type: integer
+    meta:
+      collection: frontpage_add_event
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: frontpage_add_event
+      data_type: integer
+      default_value: nextval('frontpage_add_event_id_seq'::regclass)
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: false
+      is_unique: true
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: true
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: frontpage_add_event
+    field: text
+    type: text
+    meta:
+      collection: frontpage_add_event
+      conditions: null
+      display: null
+      display_options: null
+      field: text
+      group: null
+      hidden: false
+      interface: input-multiline
+      note: null
+      options:
+        softLength: 220
+        trim: true
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: text
+      table: frontpage_add_event
+      data_type: text
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: frontpage_add_event
+    field: title
+    type: string
+    meta:
+      collection: frontpage_add_event
+      conditions: null
+      display: null
+      display_options: null
+      field: title
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        placeholder: Missing your event?
+        softLength: 30
+        trim: true
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: title
+      table: frontpage_add_event
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: frontpage_add_event
+    field: title_accent
+    type: string
+    meta:
+      collection: frontpage_add_event
+      conditions: null
+      display: null
+      display_options: null
+      field: title_accent
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        placeholder: Put it in the calendar.
+        softLength: 40
+        trim: true
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations:
+        - language: en-US
+          translation: Title (serif)
+        - language: da-DK
+          translation: Title (serif)
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: title_accent
+      table: frontpage_add_event
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: frontpage_announcement
+    field: eyebrow
+    type: string
+    meta:
+      collection: frontpage_announcement
+      conditions: null
+      display: null
+      display_options: null
+      field: eyebrow
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        placeholder: What we are working on
+        softLength: 40
+        trim: true
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations:
+        - language: en-US
+          translation: Small heading
+        - language: da-DK
+          translation: Small heading
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: eyebrow
+      table: frontpage_announcement
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: frontpage_announcement
+    field: id
+    type: integer
+    meta:
+      collection: frontpage_announcement
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: frontpage_announcement
+      data_type: integer
+      default_value: nextval('frontpage_announcement_id_seq'::regclass)
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: false
+      is_unique: true
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: true
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: frontpage_announcement
+    field: tags
+    type: json
+    meta:
+      collection: frontpage_announcement
+      conditions: null
+      display: null
+      display_options: null
+      field: tags
+      group: null
+      hidden: false
+      interface: list
+      note: >-
+        Max 6 tags and 20 characters per tag. Their positions are fixed in the
+        design.
+      options:
+        addLabel: Add tag
+        fields:
+          - field: label
+            name: Text
+            type: string
+            meta:
+              field: label
+              type: string
+              interface: input
+              required: true
+              width: full
+              options:
+                softLength: 20
+                placeholder: Stay tuned!
+                trim: true
+        limit: 6
+        template: "{{label}}"
+      readonly: false
+      required: false
+      sort: null
+      special:
+        - cast-json
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: tags
+      table: frontpage_announcement
+      data_type: json
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: frontpage_announcement
+    field: text
+    type: text
+    meta:
+      collection: frontpage_announcement
+      conditions: null
+      display: null
+      display_options: null
+      field: text
+      group: null
+      hidden: false
+      interface: input-multiline
+      note: null
+      options:
+        softLength: 400
+        trim: true
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: text
+      table: frontpage_announcement
+      data_type: text
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: frontpage_cover
+    field: id
+    type: integer
+    meta:
+      collection: frontpage_cover
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: frontpage_cover
+      data_type: integer
+      default_value: nextval('frontpage_cover_id_seq'::regclass)
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: false
+      is_unique: true
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: true
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: frontpage_cover
+    field: spin_words
+    type: json
+    meta:
+      collection: frontpage_cover
+      conditions: null
+      display: null
+      display_options: null
+      field: spin_words
+      group: null
+      hidden: false
+      interface: list
+      note: >-
+        Max 6 words and 14 characters per word. The heading always starts and
+        ends on "moment".
+      options:
+        addLabel: Add word
+        fields:
+          - field: word
+            name: Word
+            type: string
+            meta:
+              field: word
+              type: string
+              interface: input
+              required: true
+              width: full
+              options:
+                placeholder: concert
+                softLength: 14
+                trim: true
+        limit: 6
+        template: "{{word}}"
+      readonly: false
+      required: false
+      sort: null
+      special:
+        - cast-json
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: spin_words
+      table: frontpage_cover
+      data_type: json
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: images
+    field: alt
+    type: string
+    meta:
+      collection: images
+      conditions: null
+      display: null
+      display_options: null
+      field: alt
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: alt
+      table: images
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: images
+    field: copyright
+    type: string
+    meta:
+      collection: images
+      conditions: null
+      display: null
+      display_options: null
+      field: copyright
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: copyright
+      table: images
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: images
+    field: file
+    type: uuid
+    meta:
+      collection: images
+      conditions: null
+      display: null
+      display_options: null
+      field: file
+      group: null
+      hidden: false
+      interface: file
+      note: null
+      options: null
+      readonly: false
+      required: false
+      sort: null
+      special:
+        - file
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: file
+      table: images
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: directus_files
+      foreign_key_column: id
+  - collection: images
+    field: id
+    type: uuid
+    meta:
+      collection: images
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: null
+      special:
+        - uuid
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: images
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: true
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: reader_answers
+    field: answer
+    type: string
+    meta:
+      collection: reader_answers
+      conditions: null
+      display: null
+      display_options: null
+      field: answer
+      group: null
+      hidden: false
+      interface: input-multiline
+      note: null
+      options:
+        softLength: 140
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: answer
+      table: reader_answers
+      data_type: character varying
+      default_value: null
+      max_length: 140
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: reader_answers
+    field: area
+    type: string
+    meta:
+      collection: reader_answers
+      conditions: null
+      display: null
+      display_options: null
+      field: area
+      group: null
+      hidden: false
+      interface: input
+      note: Optional, e.g. Frederiksbjerg
+      options: null
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: area
+      table: reader_answers
+      data_type: character varying
+      default_value: null
+      max_length: 60
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: reader_answers
+    field: date_created
+    type: timestamp
+    meta:
+      collection: reader_answers
+      conditions: null
+      display: null
+      display_options: null
+      field: date_created
+      group: null
+      hidden: false
+      interface: datetime
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: null
+      special:
+        - date-created
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: date_created
+      table: reader_answers
+      data_type: timestamp with time zone
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: reader_answers
+    field: id
+    type: uuid
+    meta:
+      collection: reader_answers
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: null
+      special:
+        - uuid
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: reader_answers
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: true
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: reader_answers
+    field: issue
+    type: integer
+    meta:
+      collection: reader_answers
+      conditions: null
+      display: null
+      display_options: null
+      field: issue
+      group: null
+      hidden: false
+      interface: input
+      note: The Editorial number the answer belongs to
+      options: null
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: issue
+      table: reader_answers
+      data_type: integer
+      default_value: null
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: reader_answers
+    field: name
+    type: string
+    meta:
+      collection: reader_answers
+      conditions: null
+      display: null
+      display_options: null
+      field: name
+      group: null
+      hidden: false
+      interface: input
+      note: Optional
+      options: null
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: name
+      table: reader_answers
+      data_type: character varying
+      default_value: null
+      max_length: 60
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: reader_answers
+    field: status
+    type: string
+    meta:
+      collection: reader_answers
+      conditions: null
+      display: labels
+      display_options: null
+      field: status
+      group: null
+      hidden: false
+      interface: select-dropdown
+      note: Rejected answers are deleted automatically after 30 days.
+      options:
+        choices:
+          - text: new
+            value: new
+          - text: approved
+            value: approved
+          - text: rejected
+            value: rejected
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: status
+      table: reader_answers
+      data_type: character varying
+      default_value: new
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: site_settings
+    field: id
+    type: integer
+    meta:
+      collection: site_settings
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: site_settings
+      data_type: integer
+      default_value: nextval('site_settings_id_seq'::regclass)
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: false
+      is_unique: true
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: true
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: site_settings
+    field: instagram_url
+    type: string
+    meta:
+      collection: site_settings
+      conditions: null
+      display: null
+      display_options: null
+      field: instagram_url
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options:
+        placeholder: https://www.instagram.com/…
+        trim: true
+      readonly: false
+      required: true
+      sort: null
+      special: null
+      translations:
+        - language: en-US
+          translation: Instagram link
+        - language: da-DK
+          translation: Instagram link
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: instagram_url
+      table: site_settings
+      data_type: character varying
+      default_value: null
       max_length: 255
       numeric_precision: null
       numeric_scale: null
@@ -800,7 +5539,7 @@ fields:
         template: "{{categories_id.name}}"
       readonly: false
       required: true
-      sort: null
+      sort: 9
       special:
         - m2m
       translations: null
@@ -824,7 +5563,7 @@ fields:
       options: null
       readonly: true
       required: false
-      sort: null
+      sort: 8
       special:
         - date-created
       translations: null
@@ -863,7 +5602,7 @@ fields:
       options: null
       readonly: false
       required: false
-      sort: null
+      sort: 7
       special: null
       translations: null
       validation: null
@@ -874,7 +5613,45 @@ fields:
       table: weekly_events
       data_type: character varying
       default_value: null
-      max_length: 255
+      max_length: 2048
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: weekly_events
+    field: extra_description
+    type: text
+    meta:
+      collection: weekly_events
+      conditions: null
+      display: null
+      display_options: null
+      field: extra_description
+      group: null
+      hidden: false
+      interface: input-multiline
+      note: null
+      options: null
+      readonly: false
+      required: false
+      sort: 4
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: extra_description
+      table: weekly_events
+      data_type: text
+      default_value: null
+      max_length: null
       numeric_precision: null
       numeric_scale: null
       is_nullable: true
@@ -901,7 +5678,7 @@ fields:
       options: null
       readonly: true
       required: false
-      sort: null
+      sort: 1
       special:
         - uuid
       translations: null
@@ -925,6 +5702,45 @@ fields:
       foreign_key_table: null
       foreign_key_column: null
   - collection: weekly_events
+    field: image
+    type: uuid
+    meta:
+      collection: weekly_events
+      conditions: null
+      display: null
+      display_options: null
+      field: image
+      group: null
+      hidden: false
+      interface: select-dropdown-m2o
+      note: null
+      options: null
+      readonly: false
+      required: false
+      sort: null
+      special:
+        - m2o
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: image
+      table: weekly_events
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: images
+      foreign_key_column: id
+  - collection: weekly_events
     field: start_date
     type: timestamp
     meta:
@@ -940,7 +5756,7 @@ fields:
       options: null
       readonly: false
       required: true
-      sort: null
+      sort: 5
       special: null
       translations: null
       validation: null
@@ -985,7 +5801,7 @@ fields:
             value: archived
       readonly: false
       required: true
-      sort: null
+      sort: 2
       special: null
       translations: null
       validation: null
@@ -1020,10 +5836,11 @@ fields:
       hidden: false
       interface: input
       note: null
-      options: null
+      options:
+        softLength: 80
       readonly: false
       required: true
-      sort: null
+      sort: 3
       special: null
       translations: null
       validation: null
@@ -1034,10 +5851,10 @@ fields:
       table: weekly_events
       data_type: character varying
       default_value: null
-      max_length: 255
+      max_length: 80
       numeric_precision: null
       numeric_scale: null
-      is_nullable: false
+      is_nullable: true
       is_unique: false
       is_primary_key: false
       is_generated: false
@@ -1063,7 +5880,7 @@ fields:
         template: "{{name}}"
       readonly: false
       required: true
-      sort: null
+      sort: 6
       special:
         - m2o
       translations: null
@@ -1201,6 +6018,233 @@ fields:
       foreign_key_table: weekly_events
       foreign_key_column: id
 relations:
+  - collection: big_events
+    field: category
+    related_collection: categories
+    meta:
+      junction_field: null
+      many_collection: big_events
+      many_field: category
+      one_allowed_collections: null
+      one_collection: categories
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: null
+      sort_field: null
+    schema:
+      table: big_events
+      column: category
+      foreign_key_table: categories
+      foreign_key_column: id
+      constraint_name: big_events_category_foreign
+      on_update: NO ACTION
+      on_delete: SET NULL
+  - collection: big_events
+    field: image
+    related_collection: images
+    meta:
+      junction_field: null
+      many_collection: big_events
+      many_field: image
+      one_allowed_collections: null
+      one_collection: images
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: null
+      sort_field: null
+    schema:
+      table: big_events
+      column: image
+      foreign_key_table: images
+      foreign_key_column: id
+      constraint_name: big_events_image_foreign
+      on_update: NO ACTION
+      on_delete: SET NULL
+  - collection: big_events
+    field: venue
+    related_collection: venues
+    meta:
+      junction_field: null
+      many_collection: big_events
+      many_field: venue
+      one_allowed_collections: null
+      one_collection: venues
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: null
+      sort_field: null
+    schema:
+      table: big_events
+      column: venue
+      foreign_key_table: venues
+      foreign_key_column: id
+      constraint_name: big_events_venue_foreign
+      on_update: NO ACTION
+      on_delete: SET NULL
+  - collection: big_events_blocks
+    field: big_events_id
+    related_collection: big_events
+    meta:
+      junction_field: item
+      many_collection: big_events_blocks
+      many_field: big_events_id
+      one_allowed_collections: null
+      one_collection: big_events
+      one_collection_field: null
+      one_deselect_action: delete
+      one_field: blocks
+      sort_field: sort
+    schema:
+      table: big_events_blocks
+      column: big_events_id
+      foreign_key_table: big_events
+      foreign_key_column: id
+      constraint_name: big_events_blocks_big_events_id_foreign
+      on_update: NO ACTION
+      on_delete: CASCADE
+  - collection: big_events_blocks
+    field: item
+    related_collection: null
+    meta:
+      junction_field: big_events_id
+      many_collection: big_events_blocks
+      many_field: item
+      one_allowed_collections:
+        - block_button
+        - block_image
+        - block_quote
+        - block_richtext
+      one_collection: null
+      one_collection_field: collection
+      one_deselect_action: nullify
+      one_field: null
+      sort_field: null
+  - collection: block_image
+    field: image
+    related_collection: images
+    meta:
+      junction_field: null
+      many_collection: block_image
+      many_field: image
+      one_allowed_collections: null
+      one_collection: images
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: null
+      sort_field: null
+    schema:
+      table: block_image
+      column: image
+      foreign_key_table: images
+      foreign_key_column: id
+      constraint_name: block_image_image_foreign
+      on_update: NO ACTION
+      on_delete: SET NULL
+  - collection: editorial_city_moment
+    field: image
+    related_collection: images
+    meta:
+      junction_field: null
+      many_collection: editorial_city_moment
+      many_field: image
+      one_allowed_collections: null
+      one_collection: images
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: null
+      sort_field: null
+    schema:
+      table: editorial_city_moment
+      column: image
+      foreign_key_table: images
+      foreign_key_column: id
+      constraint_name: editorial_city_moment_image_foreign
+      on_update: NO ACTION
+      on_delete: SET NULL
+  - collection: editorial_cover
+    field: image
+    related_collection: images
+    meta:
+      junction_field: null
+      many_collection: editorial_cover
+      many_field: image
+      one_allowed_collections: null
+      one_collection: images
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: null
+      sort_field: null
+    schema:
+      table: editorial_cover
+      column: image
+      foreign_key_table: images
+      foreign_key_column: id
+      constraint_name: editorial_cover_image_foreign
+      on_update: NO ACTION
+      on_delete: SET NULL
+  - collection: editorial_feature
+    field: image
+    related_collection: images
+    meta:
+      junction_field: null
+      many_collection: editorial_feature
+      many_field: image
+      one_allowed_collections: null
+      one_collection: images
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: null
+      sort_field: null
+    schema:
+      table: editorial_feature
+      column: image
+      foreign_key_table: images
+      foreign_key_column: id
+      constraint_name: editorial_feature_image_foreign
+      on_update: NO ACTION
+      on_delete: SET NULL
+  - collection: images
+    field: file
+    related_collection: directus_files
+    meta:
+      junction_field: null
+      many_collection: images
+      many_field: file
+      one_allowed_collections: null
+      one_collection: directus_files
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: null
+      sort_field: null
+    schema:
+      table: images
+      column: file
+      foreign_key_table: directus_files
+      foreign_key_column: id
+      constraint_name: images_file_foreign
+      on_update: NO ACTION
+      on_delete: SET NULL
+  - collection: weekly_events
+    field: image
+    related_collection: images
+    meta:
+      junction_field: null
+      many_collection: weekly_events
+      many_field: image
+      one_allowed_collections: null
+      one_collection: images
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: null
+      sort_field: null
+    schema:
+      table: weekly_events
+      column: image
+      foreign_key_table: images
+      foreign_key_column: id
+      constraint_name: weekly_events_image_foreign
+      on_update: NO ACTION
+      on_delete: SET NULL
   - collection: weekly_events
     field: venue
     related_collection: venues
