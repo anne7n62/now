@@ -15,6 +15,43 @@ export function getIsoWeek(date: Date): { week: number; year: number } {
 	return { week, year: d.getUTCFullYear() };
 }
 
+/** Mandagen i en ISO-uge (UTC). 4. januar ligger altid i uge 1, så ugens mandag findes ud fra den */
+function isoWeekMonday(year: number, week: number): Date {
+	const jan4 = new Date(Date.UTC(year, 0, 4));
+	const monday = new Date(jan4);
+	monday.setUTCDate(jan4.getUTCDate() - ((jan4.getUTCDay() || 7) - 1) + (week - 1) * 7);
+	return monday;
+}
+
+/** Fra–til-dato: '23–29 Nov' i samme måned, ellers '30 Nov – 6 Dec' */
+function formatSpan(from: Date, to: Date): string {
+	const month = (d: Date) =>
+		new Intl.DateTimeFormat('en-GB', { month: 'short', timeZone: 'UTC' }).format(d);
+
+	return from.getUTCMonth() === to.getUTCMonth()
+		? `${from.getUTCDate()}–${to.getUTCDate()} ${month(to)}`
+		: `${from.getUTCDate()} ${month(from)} – ${to.getUTCDate()} ${month(to)}`;
+}
+
+/** ISO-uge → mandag til søndag, fx (2026, 48) → '23–29 Nov', (2026, 49) → '30 Nov – 6 Dec' */
+export function formatWeekRange(year: number, week: number): string {
+	return formatWeeksRange(year, [week]);
+}
+
+/**
+ * Flere ISO-uger i rækkefølge → første mandag til sidste søndag, fx (2026, [45, 46, 47, 48]) → '2–29 Nov'.
+ * Krydser ugerne nytår, fx [52, 53, 1], hører den sidste uge til næste år.
+ */
+export function formatWeeksRange(year: number, weeks: number[]): string {
+	if (!weeks.length) return '';
+	const first = weeks[0];
+	const last = weeks[weeks.length - 1];
+	const monday = isoWeekMonday(year, first);
+	const sunday = isoWeekMonday(last < first ? year + 1 : year, last);
+	sunday.setUTCDate(sunday.getUTCDate() + 6);
+	return formatSpan(monday, sunday);
+}
+
 /** '2026-11-19' → 'Thu 19' */
 export function formatDay(date: string): string {
 	return new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric' }).format(
