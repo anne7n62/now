@@ -2,13 +2,16 @@
 	import { resolve } from '$app/paths';
 	import LiveClock from '#lib/components/ui/LiveClock.svelte';
 
+	// fra site settings i cms via layout.server.ts
+	let { instagramUrl }: { instagramUrl: string } = $props();
+
 	const links = [
 		{ href: resolve('/editorial'), label: 'Editorial' },
 		{ href: resolve('/add-event'), label: 'Add Event' }
 	];
 </script>
 
-<footer class="border-t border-ink">
+<footer class=" border-t-2 border-ink">
 	<p
 		class="flex flex-wrap items-baseline justify-center gap-x-[13px] bg-white px-(--gutter) py-3 text-center"
 	>
@@ -26,7 +29,7 @@
 				</ul>
 			</nav>
 			<a
-				href="https://www.instagram.com/"
+				href={instagramUrl}
 				target="_blank"
 				rel="noopener noreferrer"
 				class="self-start underline-offset-4 hover:underline"
