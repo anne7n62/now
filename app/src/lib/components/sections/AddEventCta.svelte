@@ -1,8 +1,11 @@
-<!-- Opfordring til at tilføje sit event. Står på forsiden lige under ugekalenderen -->
+<!-- Opfordring til at tilføje sit event. Står på forsiden lige under ugekalenderen. Teksten kommer fra CMS'et. -->
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import TicketFrame from '#lib/components/ui/TicketFrame.svelte';
 	import LinkButton from '#lib/components/ui/LinkButton.svelte';
+	import type { AddEventCta } from '#lib/types.js';
+
+	let { cta }: { cta: AddEventCta } = $props();
 </script>
 
 <section aria-labelledby="add-event-cta" class="px-(--gutter) py-16 lg:py-24">
@@ -13,13 +16,14 @@
 			>
 				<div class="flex max-w-3xl flex-col gap-5">
 					<h2 id="add-event-cta" class="text-h2">
-						Missing your event?
-						<span class="block font-serif font-normal">Put it in the calendar.</span>
+						{cta.title.text}
+						{#if cta.title.accent}
+							<span class="block font-serif font-normal">{cta.title.accent}</span>
+						{/if}
 					</h2>
-					<p class="max-w-prose text-base md:text-lg">
-						Concerts, markets, club nights, readings, anything happening in Aarhus. Send it to us,
-						and it shows up in the weekly calendar once we’ve had a quick look.
-					</p>
+					{#if cta.text}
+						<p class="max-w-prose text-base md:text-lg">{cta.text}</p>
+					{/if}
 				</div>
 
 				<LinkButton
@@ -28,7 +32,7 @@
 					external={false}
 					class="shrink-0 self-start lg:self-auto"
 				>
-					Add your event
+					{cta.buttonLabel}
 				</LinkButton>
 			</div>
 		</TicketFrame>
