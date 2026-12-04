@@ -18,7 +18,7 @@
 		/>
 		{#if moment.image.copyright}
 			<span
-				class="absolute bottom-3 left-1/2 rotate-180 text-meta text-white/90 drop-shadow-sm [writing-mode:vertical-rl]"
+				class="absolute bottom-3 left-1/2 rotate-180 text-meta font-semibold text-white/90 drop-shadow-sm [writing-mode:vertical-rl]"
 			>
 				{moment.image.copyright}
 			</span>

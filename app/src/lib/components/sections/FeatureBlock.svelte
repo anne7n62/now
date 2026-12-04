@@ -3,11 +3,9 @@
 	import { ArrowUpRight } from '@lucide/svelte';
 	import LinkButton from '#lib/components/ui/LinkButton.svelte';
 	import { toParagraphs } from '#lib/utils/text.js';
-	import { INSTAGRAM_URL } from '#lib/site.js';
 	import type { Spotlight } from '#lib/types.js';
 
-	let { spotlight, instagramUrl = INSTAGRAM_URL }: { spotlight: Spotlight; instagramUrl?: string } =
-		$props();
+	let { spotlight, instagramUrl }: { spotlight: Spotlight; instagramUrl: string } = $props();
 
 	const paragraphs = $derived(toParagraphs(spotlight.text));
 	// Links, der starter med "/", er sider på NOW (fx et event) og åbner i samme fane
@@ -25,14 +23,12 @@
 		</div>
 
 		<div class="mt-10 flex flex-col items-start gap-5">
-			<!-- Primær: videre til kunstneren (event, musik eller profil). Vises kun, hvis redaktøren har udfyldt den. -->
 			{#if spotlight.cta}
 				<LinkButton href={spotlight.cta.url} variant="primary" external={ctaIsExternal}>
 					{spotlight.cta.label}
 				</LinkButton>
 			{/if}
 
-			<!-- Sekundær: forslag til næste kunstner. Samme tekst i alle udgaver. -->
 			<p class="text-button">
 				Know someone we should meet?
 				<a
@@ -67,7 +63,7 @@
 			</figcaption>
 		{/if}
 		{#if spotlight.handle}
-			<p class="absolute right-6 bottom-6 text-button font-bold text-white drop-shadow-sm">
+			<p class="absolute right-6 bottom-6 text-meta font-bold text-white drop-shadow-sm">
 				{spotlight.handle}
 			</p>
 		{/if}

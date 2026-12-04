@@ -12,7 +12,7 @@
 </script>
 
 <section aria-labelledby={headingId} class="px-(--gutter) py-16 lg:py-24">
-	<div class="container-content flex flex-col gap-12">
+	<div class="container-content flex flex-col gap-14">
 		{#if quote.heading}
 			<h2 id={headingId} class="text-h2 lg:text-right">
 				{quote.heading.text} <span class="font-serif font-normal">{quote.heading.accent}</span>
