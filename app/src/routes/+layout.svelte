@@ -7,7 +7,7 @@
 	// import favicon from '#lib/assets/favicon.svg';
 	import type { LayoutProps } from './$types';
 
-	let { children }: LayoutProps = $props();
+	let { children, data }: LayoutProps = $props();
 </script>
 
 <svelte:head>
@@ -19,4 +19,4 @@
 
 {@render children()}
 
-<SiteFooter />
+<SiteFooter instagramUrl={data.site.instagramUrl} />
