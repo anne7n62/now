@@ -21,7 +21,7 @@
 
 <main class="bg-white">
 	<CoverBlock {editorial} />
-	<EditorsNote text={editorial.intro} />
+	<EditorsNote text={editorial.note} />
 
 	<CuratedEventsGrid events={editorial.curatedEvents} />
 
@@ -31,7 +31,7 @@
 		<QuestionBlock question={editorial.question} answers={data.answers} {form} />
 	{/if}
 
-	<FeatureBlock spotlight={editorial.spotlight} />
+	<FeatureBlock spotlight={editorial.spotlight} instagramUrl={data.site.instagramUrl} />
 	{#if editorial.playlist}
 		<SoundBlock playlist={editorial.playlist} />
 	{/if}
