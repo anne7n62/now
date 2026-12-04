@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import WeekGroup from './WeekGroup.svelte';
 	import DashedText from '#lib/components/ui/DashedText.svelte';
 	import type { WeekGroup as WeekGroupData } from '#lib/types.js';
@@ -19,6 +20,12 @@
 					<DashedText text="No events found" animated />
 				</h2>
 				<p class="text-h3-accent">Try another week, type or search.</p>
+				<p class="text-button">
+					Know something that should be here?
+					<a href={resolve('/add-event')} class="underline underline-offset-4 hover:no-underline">
+						Add the event
+					</a>
+				</p>
 			</div>
 		</div>
 	{/each}
