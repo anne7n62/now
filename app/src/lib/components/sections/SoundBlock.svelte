@@ -1,11 +1,11 @@
 <!--
-	"Sound of the issue": udgavens playliste i en billet-ramme.
+	"Sound of the issue": udgavens playliste i et åbent sage-bånd.
+	Bevidst uden billet-ramme, så manifestet er den eneste billet i afslutningen af siden.
 	Spotifys afspiller sætter cookies, så den indlæses først, når læseren selv klikker.
 	Indtil da vises en knap og et almindeligt link til Spotify.
 -->
 <script lang="ts">
 	import { ArrowUpRight, Play } from '@lucide/svelte';
-	import TicketFrame from '#lib/components/ui/TicketFrame.svelte';
 	import { toSpotifyEmbed } from '#lib/utils/spotify.js';
 	import type { Playlist } from '#lib/types.js';
 
@@ -16,16 +16,14 @@
 	let loaded = $state(false);
 </script>
 
-<section aria-labelledby="sound-heading" class="px-(--gutter) py-16 lg:py-24">
+<section aria-labelledby="sound-heading" class="bg-sage dashed-y px-(--gutter) py-16 lg:py-24">
 	<div class="container-content flex flex-col gap-10">
 		<h2 id="sound-heading" class="text-h2">
 			Sound of <span class="font-serif font-normal">the issue</span>
 		</h2>
 
-		<TicketFrame fill="var(--color-sage)">
-			<div
-				class="grid gap-10 p-8 md:p-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14 lg:p-16"
-			>
+		<div>
+			<div class="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14">
 				<div class="flex flex-col gap-6">
 					<p class="text-h3-accent">{playlist.title}</p>
 					{#if playlist.curator}
@@ -86,6 +84,6 @@
 					</a>
 				</div>
 			</div>
-		</TicketFrame>
+		</div>
 	</div>
 </section>
