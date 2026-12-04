@@ -8,6 +8,7 @@
 	import CoverSection from '#lib/components/sections/CoverSection.svelte';
 	import CalendarToolbar from '#lib/components/sections/CalendarToolbar.svelte';
 	import WeekCalendar from '#lib/components/sections/WeekCalendar.svelte';
+	import AddEventCta from '#lib/components/sections/AddEventCta.svelte';
 
 	// Data fra +page.server.ts (events og kategorier fra CMS'et)
 	let { data }: PageProps = $props();
@@ -15,7 +16,7 @@
 	//alle uger, filteres aldrig og skal bruge af uge-knapperne i toolbar
 	const allWeeks = $derived(getUpcomingWeeks(data.events));
 
-	// State for filtre. null = "all weeks", 'all' = "all categories".
+	// state for filtre. null = "all weeks", 'all' = "all categories".
 	let selectedWeek = $state<number | null>(null);
 	let selectedCategory = $state<Category | 'all'>('all');
 	let search = $state('');
@@ -52,7 +53,7 @@
 	);
 </script>
 
-<CoverSection />
+<CoverSection words={data.coverWords} />
 
 <section
 	bind:this={calendar}
@@ -90,4 +91,10 @@
 	<WeekCalendar {weeks} />
 </section>
 
-<AnnouncementSection />
+{#if data.addEventCta}
+	<AddEventCta cta={data.addEventCta} />
+{/if}
+
+{#if data.announcement}
+	<AnnouncementSection announcement={data.announcement} />
+{/if}
