@@ -30,9 +30,9 @@
 		<div
 			role="group"
 			aria-labelledby="week-filter-label"
-			class="flex flex-wrap items-center gap-2.5"
+			class="-mx-(--gutter) flex items-center gap-2.5 overflow-x-auto px-(--gutter) [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden"
 		>
-			<span id="week-filter-label" class="text-filter">Weekly filters:</span>
+			<span id="week-filter-label" class="shrink-0 text-filter whitespace-nowrap">Weekly filters:</span>
 
 			<WeekFilter
 				label="All weeks"

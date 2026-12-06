@@ -39,7 +39,7 @@
 
 		<div class="flex min-w-0 flex-1 flex-col px-4 py-2.5 md:px-6">
 			<!-- Toprække: titel + kategorier til venstre, knap til højre -->
-			<div class="flex flex-col items-start gap-3 sm:flex-row sm:justify-between sm:gap-6">
+			<div class="flex items-start justify-between gap-3 sm:gap-6">
 				<div class="flex min-w-0 flex-col items-start gap-[9px]">
 					<!-- Titlen er maks 80 tegn (CMS); line-clamp er et sikkerhedsnet, så den aldrig fylder mere end 2 linjer på desktop -->
 					<h3
@@ -58,14 +58,17 @@
 					aria-expanded={isOpen}
 					aria-controls="event-{event.id}-details"
 					onclick={() => (isOpen = !isOpen)}
-					class={{ 'group-hover:bg-pink': !isOpen }}
+					class={[
+						'max-sm:size-9 max-sm:justify-center max-sm:px-0 max-sm:py-0',
+						!isOpen && 'group-hover:bg-pink'
+					]}
 				>
-					{isOpen ? 'hide details' : 'more details'}
+					<!-- Mobil: kun rund ikon-knap ved siden af titlen; teksten er stadig til skærmlæsere -->
+					<span class="max-sm:sr-only">{isOpen ? 'hide details' : 'more details'}</span>
 					<ChevronDown
-						size={14}
 						aria-hidden="true"
 						class={[
-							'transition-transform duration-250 motion-reduce:transition-none',
+							'size-3.5 transition-transform duration-250 motion-reduce:transition-none max-sm:size-5.5',
 							isOpen && 'rotate-180'
 						]}
 					/>
@@ -104,7 +107,7 @@
 			class="flex justify-end dashed-t px-4 py-4 md:px-6"
 			transition:slide={{ duration: prefersReducedMotion.current ? 0 : 250 }}
 		>
-			<TicketButton href={event.url}>Go to event website</TicketButton>
+			<TicketButton href={event.url} class="max-sm:w-full">Go to event website</TicketButton>
 		</div>
 	{/if}
 </article>

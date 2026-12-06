@@ -15,15 +15,15 @@
 			This is the <SpinningWord {words} />
 		</h1>
 
-		<div class="flex flex-wrap items-end gap-[22px]">
+		<div class="flex flex-wrap items-end gap-4 md:gap-5.5">
 			<a href="#calendar" class="block transition-transform hover:-rotate-2">
-				<OnThisDayBadge />
+				<OnThisDayBadge class="max-md:w-38" />
 			</a>
 			<a
 				href="{resolve('/editorial')}#big-events"
 				class="block transition-transform hover:-rotate-2"
 			>
-				<BigPlansBadge />
+				<BigPlansBadge class="max-md:w-58" />
 			</a>
 		</div>
 	</div>
