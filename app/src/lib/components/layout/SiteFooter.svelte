@@ -13,14 +13,14 @@
 
 <footer class=" border-t-2 border-ink">
 	<p
-		class="flex flex-wrap items-baseline justify-center gap-x-[13px] bg-white px-(--gutter) py-3 text-center"
+		class="flex flex-wrap items-baseline justify-center gap-3 gap-x-[13px] bg-white px-(--gutter) py-3 text-center"
 	>
 		<span class="text-h2-accent">We are here now</span>
 		<LiveClock city="Aarhus" />
 	</p>
 
-	<div class="bg-ink p-(--gutter) text-button text-white md:py-12">
-		<div class="container-content flex flex-col gap-10 sm:flex-row sm:justify-between">
+	<div class="bg-ink p-(--gutter) py-10 text-button text-white md:py-12">
+		<div class="container-content flex flex-col gap-6 sm:flex-row sm:justify-between md:gap-10">
 			<nav aria-label="Footer">
 				<ul class="flex flex-col gap-6">
 					{#each links as link (link.href)}

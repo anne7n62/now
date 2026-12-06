@@ -85,7 +85,7 @@
 		aria-controls="{id}-list"
 		onclick={toggle}
 		class={[
-			'flex cursor-pointer items-center gap-1.5 border border-ink py-0.5 pr-1.5 pl-2.5 text-filter whitespace-nowrap text-ink-soft transition-colors',
+			'flex cursor-pointer items-center gap-1.5 border border-ink py-0.5 pr-1.5 pl-2.5 max-lg:min-h-9 max-lg:pr-2.5 max-lg:pl-3.5 text-filter whitespace-nowrap text-ink-soft transition-colors',
 			value !== 'all' ? 'bg-pink' : 'hover:bg-pink/50'
 		]}
 	>

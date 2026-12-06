@@ -11,7 +11,7 @@
 	aria-pressed={active}
 	{onclick}
 	class={[
-		'cursor-pointer border border-ink px-2.5 py-0.5 text-filter whitespace-nowrap text-ink-soft transition-colors',
+		'shrink-0 cursor-pointer border border-ink px-2.5 py-0.5 max-lg:min-h-9 max-lg:px-3.5 text-filter whitespace-nowrap text-ink-soft transition-colors',
 		active ? 'bg-pink' : 'hover:bg-pink/50'
 	]}
 >

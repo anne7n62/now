@@ -30,9 +30,9 @@
 		<div
 			role="group"
 			aria-labelledby="week-filter-label"
-			class="-mx-(--gutter) flex items-center gap-2.5 overflow-x-auto px-(--gutter) [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden"
+			class="-mx-(--gutter) flex items-center gap-2.5 overflow-x-auto px-(--gutter) scrollbar-none lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden"
 		>
-			<span id="week-filter-label" class="shrink-0 text-filter whitespace-nowrap">Weekly filters:</span>
+			<span id="week-filter-label" class="shrink-0 text-filter whitespace-nowrap max-lg:sr-only">Weekly filters:</span>
 
 			<WeekFilter
 				label="All weeks"
@@ -48,9 +48,12 @@
 			{/each}
 		</div>
 
-		<div class="flex flex-wrap items-center gap-2.5">
+		<!-- Mobil: type-filter og søgning på én række, søgefeltet fylder resten -->
+		<div class="flex items-center gap-2.5">
 			<TypeFilter {categories} bind:value={selectedCategory} />
-			<SearchField bind:value={search} />
+			<div class="min-w-0 flex-1 lg:flex-none">
+				<SearchField bind:value={search} />
+			</div>
 		</div>
 	</div>
 </div>

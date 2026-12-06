@@ -5,7 +5,7 @@
 </script>
 
 <label
-	class="flex w-full items-center gap-2.5 border border-ink px-2.5 py-0.5 focus-within:outline-2 focus-within:outline-ink sm:w-[231px]"
+	class="flex w-full items-center gap-2.5 border border-ink px-2.5 py-0.5 max-lg:min-h-9 max-lg:px-3.5 focus-within:outline-2 focus-within:outline-ink sm:w-[231px]"
 >
 	<span class="sr-only">Search events</span>
 	<input
