@@ -25,6 +25,10 @@
 
 <svelte:head>
 	<title>Add your event – NOW Aarhus</title>
+	<meta
+		name="description"
+		content="Organising something in Aarhus? Send us your event. We review every submission before it appears in the calendar."
+	/>
 </svelte:head>
 
 <main class="bg-paper px-(--gutter) py-12 md:py-20">

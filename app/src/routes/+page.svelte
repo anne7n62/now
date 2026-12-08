@@ -53,48 +53,58 @@
 	);
 </script>
 
-<CoverSection words={data.coverWords} />
-
-<section
-	bind:this={calendar}
-	id="calendar"
-	aria-label="Event calendar"
-	class="scroll-mt-(--header-h)"
-	style="--toolbar-h: {toolbarH}px"
->
-	<CalendarToolbar
-		{allWeeks}
-		categories={data.categories}
-		bind:selectedWeek={
-			() => selectedWeek,
-			(value) => {
-				selectedWeek = value;
-				scrollToCalendar();
-			}
-		}
-		bind:selectedCategory={
-			() => selectedCategory,
-			(value) => {
-				selectedCategory = value;
-				scrollToCalendar();
-			}
-		}
-		bind:search={
-			() => search,
-			(value) => {
-				search = value;
-				scrollToCalendar();
-			}
-		}
-		bind:height={toolbarH}
+<svelte:head>
+	<title>NOW Aarhus – event calendar</title>
+	<meta
+		name="description"
+		content="What's on in Aarhus this week and the weeks ahead. Concerts, art, talks and nights out, gathered in one calendar."
 	/>
-	<WeekCalendar {weeks} />
-</section>
+</svelte:head>
 
-{#if data.addEventCta}
-	<AddEventCta cta={data.addEventCta} />
-{/if}
+<main>
+	<CoverSection words={data.coverWords} />
 
-{#if data.announcement}
-	<AnnouncementSection announcement={data.announcement} />
-{/if}
+	<section
+		bind:this={calendar}
+		id="calendar"
+		aria-label="Event calendar"
+		class="scroll-mt-(--header-h)"
+		style="--toolbar-h: {toolbarH}px"
+	>
+		<CalendarToolbar
+			{allWeeks}
+			categories={data.categories}
+			bind:selectedWeek={
+				() => selectedWeek,
+				(value) => {
+					selectedWeek = value;
+					scrollToCalendar();
+				}
+			}
+			bind:selectedCategory={
+				() => selectedCategory,
+				(value) => {
+					selectedCategory = value;
+					scrollToCalendar();
+				}
+			}
+			bind:search={
+				() => search,
+				(value) => {
+					search = value;
+					scrollToCalendar();
+				}
+			}
+			bind:height={toolbarH}
+		/>
+		<WeekCalendar {weeks} />
+	</section>
+
+	{#if data.addEventCta}
+		<AddEventCta cta={data.addEventCta} />
+	{/if}
+
+	{#if data.announcement}
+		<AnnouncementSection announcement={data.announcement} />
+	{/if}
+</main>

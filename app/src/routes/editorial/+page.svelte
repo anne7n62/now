@@ -17,6 +17,10 @@
 
 <svelte:head>
 	<title>Editorial No {editorial.issue} – NOW Aarhus</title>
+	<meta
+		name="description"
+		content="Editorial No {editorial.issue} from NOW Aarhus: the big events, people and moments in the city right now."
+	/>
 </svelte:head>
 
 <main class="bg-white">

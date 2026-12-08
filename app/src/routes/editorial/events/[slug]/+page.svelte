@@ -20,6 +20,10 @@
 
 <svelte:head>
 	<title>{data.event.title} – NOW Aarhus</title>
+	<meta
+		name="description"
+		content="{data.event.title} at {data.event.venue}, {data.event.city}. Dates, tickets and what to expect, from NOW Aarhus."
+	/>
 </svelte:head>
 
 <main class="bg-paper px-(--gutter) pt-6 pb-16 md:pt-8 md:pb-24">
