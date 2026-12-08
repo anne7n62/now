@@ -4,6 +4,11 @@ node_modules/
 !.env.example
 cms/data/
 cms/uploads/
+cms/backups/
 .DS_Store
 build/
 .svelte-kit/
+docs/quote-flow_v1.png
+docs/quote-flow_v1.svg
+.gitignore
+

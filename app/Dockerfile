@@ -14,6 +14,8 @@ RUN npm run build
 
 FROM base AS final
 ENV NODE_ENV=production
+# Billeder fra Add Event-formularen må være op til 10 MB (adapter-node tillader 512 KB som standard)
+ENV BODY_SIZE_LIMIT=12M
 USER node
 COPY package.json .
 COPY --from=deps /usr/src/app/node_modules ./node_modules

@@ -30,20 +30,19 @@ export async function findWeekEvents(): Promise<CalendarEvent[]> {
 		        v.city,
 		        e.external_url                                AS url,
 		        f.id                                          AS image_file,
-		        i.alt                                         AS image_alt,
-		        i.copyright                                   AS image_copyright,
+		        f.alt                                         AS image_alt,
+		        f.copyright                                   AS image_copyright,
 		        f.width                                       AS image_width,
 		        f.height                                      AS image_height
 		   FROM weekly_events e
 		   JOIN venues v                         ON v.id = e.venue
 		   LEFT JOIN weekly_events_categories ec ON ec.weekly_events_id = e.id
 		   LEFT JOIN categories c                ON c.id = ec.categories_id
-		   LEFT JOIN images i                    ON i.id = e.image
-		   LEFT JOIN directus_files f            ON f.id = i.file
+		   LEFT JOIN directus_files f            ON f.id = e.image
 		  WHERE e.status = 'published'
 		    AND e.start_date ${LOCAL} >= date_trunc('day',  now() ${LOCAL})
 		    AND e.start_date ${LOCAL} <  date_trunc('week', now() ${LOCAL}) + interval '4 weeks'
-		  GROUP BY e.id, v.id, i.id, f.id
+		  GROUP BY e.id, v.id, f.id
 		  ORDER BY e.start_date`
 	);
 

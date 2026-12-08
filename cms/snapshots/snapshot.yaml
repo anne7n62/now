@@ -56,7 +56,7 @@ collections:
       collapse: open
       collection: big_events
       color: null
-      display_template: "{{title}}"
+      display_template: '{{title}}'
       group: Editorial
       hidden: false
       icon: star
@@ -223,7 +223,7 @@ collections:
       collapse: open
       collection: categories
       color: null
-      display_template: "{{name}}"
+      display_template: '{{name}}'
       group: settings
       hidden: false
       icon: label
@@ -280,7 +280,7 @@ collections:
       hidden: false
       icon: newspaper
       item_duplication_fields: null
-      note: "Top of Editorial: number, weeks, heading, text and cover image"
+      note: 'Top of Editorial: number, weeks, heading, text and cover image'
       preview_url: null
       singleton: true
       sort: 1
@@ -471,7 +471,7 @@ collections:
       collapse: open
       collection: event_submissions
       color: null
-      display_template: "{{title}} · {{start_date}}"
+      display_template: '{{title}} · {{start_date}}'
       group: null
       hidden: false
       icon: inbox
@@ -565,30 +565,6 @@ collections:
       unarchive_value: null
     schema:
       name: frontpage_cover
-  - collection: images
-    meta:
-      accountability: all
-      archive_app_filter: true
-      archive_field: null
-      archive_value: null
-      check_filter: null
-      collapse: open
-      collection: images
-      color: null
-      display_template: "{{alt}}"
-      group: null
-      hidden: false
-      icon: null
-      item_duplication_fields: null
-      note: null
-      preview_url: null
-      singleton: false
-      sort: 6
-      sort_field: null
-      translations: null
-      unarchive_value: null
-    schema:
-      name: images
   - collection: reader_answers
     meta:
       accountability: all
@@ -599,7 +575,7 @@ collections:
       collapse: open
       collection: reader_answers
       color: null
-      display_template: "{{answer}}"
+      display_template: '{{answer}}'
       group: Editorial
       hidden: false
       icon: forum
@@ -675,7 +651,7 @@ collections:
       collapse: open
       collection: venues
       color: null
-      display_template: "{{name}}"
+      display_template: '{{name}}'
       group: settings
       hidden: false
       icon: location_on
@@ -699,7 +675,7 @@ collections:
       collapse: open
       collection: weekly_events
       color: null
-      display_template: "{{title}}"
+      display_template: '{{title}}'
       group: Frontpage
       hidden: false
       icon: calendar_view_week
@@ -834,7 +810,7 @@ fields:
       group: null
       hidden: false
       interface: list-m2a
-      note: "Extra content below the text: text, quote, image or button."
+      note: 'Extra content below the text: text, quote, image or button.'
       options: null
       readonly: false
       required: false
@@ -863,7 +839,7 @@ fields:
       interface: select-dropdown-m2o
       note: null
       options:
-        template: "{{name}}"
+        template: '{{name}}'
       readonly: false
       required: true
       sort: null
@@ -1015,20 +991,19 @@ fields:
     meta:
       collection: big_events
       conditions: null
-      display: null
+      display: image
       display_options: null
       field: image
       group: null
       hidden: false
-      interface: select-dropdown-m2o
-      note: Pick an image, or create a new one with alt text and copyright.
-      options:
-        template: "{{alt}}"
+      interface: file-image
+      note: Upload or pick an image. Alt text and copyright are set on the file.
+      options: null
       readonly: false
       required: false
       sort: null
       special:
-        - m2o
+        - file
       translations: null
       validation: null
       validation_message: null
@@ -1047,7 +1022,7 @@ fields:
       is_generated: false
       generation_expression: null
       has_auto_increment: false
-      foreign_key_table: images
+      foreign_key_table: directus_files
       foreign_key_column: id
   - collection: big_events
     field: is_new
@@ -1135,7 +1110,7 @@ fields:
                 placeholder: https://
                 trim: true
         limit: 3
-        template: "{{label}}"
+        template: '{{label}}'
       readonly: false
       required: false
       sort: null
@@ -1434,7 +1409,7 @@ fields:
       interface: select-dropdown-m2o
       note: null
       options:
-        template: "{{name}}"
+        template: '{{name}}'
       readonly: false
       required: true
       sort: null
@@ -1896,20 +1871,19 @@ fields:
     meta:
       collection: block_image
       conditions: null
-      display: null
+      display: image
       display_options: null
       field: image
       group: null
       hidden: false
-      interface: select-dropdown-m2o
-      note: Pick an image, or create a new one with alt text and copyright.
-      options:
-        template: "{{alt}}"
+      interface: file-image
+      note: Upload or pick an image. Alt text and copyright are set on the file.
+      options: null
       readonly: false
       required: true
       sort: null
       special:
-        - m2o
+        - file
       translations: null
       validation: null
       validation_message: null
@@ -1928,7 +1902,7 @@ fields:
       is_generated: false
       generation_expression: null
       has_auto_increment: false
-      foreign_key_table: images
+      foreign_key_table: directus_files
       foreign_key_column: id
   - collection: block_quote
     field: author
@@ -2253,6 +2227,82 @@ fields:
       has_auto_increment: false
       foreign_key_table: null
       foreign_key_column: null
+  - collection: directus_files
+    field: alt
+    type: string
+    meta:
+      collection: directus_files
+      conditions: null
+      display: null
+      display_options: null
+      field: alt
+      group: null
+      hidden: false
+      interface: input
+      note: Describe the image for people who cannot see it.
+      options: null
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: alt
+      table: directus_files
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: directus_files
+    field: copyright
+    type: string
+    meta:
+      collection: directus_files
+      conditions: null
+      display: null
+      display_options: null
+      field: copyright
+      group: null
+      hidden: false
+      interface: input
+      note: Photographer or rights holder. Shown below the image.
+      options: null
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: copyright
+      table: directus_files
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
   - collection: editorial_city_moment
     field: caption
     type: text
@@ -2337,20 +2387,19 @@ fields:
     meta:
       collection: editorial_city_moment
       conditions: null
-      display: null
+      display: image
       display_options: null
       field: image
       group: null
       hidden: false
-      interface: select-dropdown-m2o
-      note: Pick an image, or create a new one with alt text and copyright.
-      options:
-        template: "{{alt}}"
+      interface: file-image
+      note: Upload or pick an image. Alt text and copyright are set on the file.
+      options: null
       readonly: false
       required: true
       sort: null
       special:
-        - m2o
+        - file
       translations: null
       validation: null
       validation_message: null
@@ -2369,7 +2418,7 @@ fields:
       is_generated: false
       generation_expression: null
       has_auto_increment: false
-      foreign_key_table: images
+      foreign_key_table: directus_files
       foreign_key_column: id
   - collection: editorial_cover
     field: caption
@@ -2456,20 +2505,19 @@ fields:
     meta:
       collection: editorial_cover
       conditions: null
-      display: null
+      display: image
       display_options: null
       field: image
       group: null
       hidden: false
-      interface: select-dropdown-m2o
-      note: Pick an image, or create a new one with alt text and copyright.
-      options:
-        template: "{{alt}}"
+      interface: file-image
+      note: Upload or pick an image. Alt text and copyright are set on the file.
+      options: null
       readonly: false
       required: true
       sort: null
       special:
-        - m2o
+        - file
       translations: null
       validation: null
       validation_message: null
@@ -2488,7 +2536,7 @@ fields:
       is_generated: false
       generation_expression: null
       has_auto_increment: false
-      foreign_key_table: images
+      foreign_key_table: directus_files
       foreign_key_column: id
   - collection: editorial_cover
     field: issue
@@ -2938,7 +2986,7 @@ fields:
       interface: input
       note: null
       options:
-        placeholder: "@de4maver"
+        placeholder: '@de4maver'
         softLength: 30
         trim: true
       readonly: false
@@ -3009,20 +3057,19 @@ fields:
     meta:
       collection: editorial_feature
       conditions: null
-      display: null
+      display: image
       display_options: null
       field: image
       group: null
       hidden: false
-      interface: select-dropdown-m2o
-      note: Pick an image, or create a new one with alt text and copyright.
-      options:
-        template: "{{alt}}"
+      interface: file-image
+      note: Upload or pick an image. Alt text and copyright are set on the file.
+      options: null
       readonly: false
       required: true
       sort: null
       special:
-        - m2o
+        - file
       translations: null
       validation: null
       validation_message: null
@@ -3041,7 +3088,7 @@ fields:
       is_generated: false
       generation_expression: null
       has_auto_increment: false
-      foreign_key_table: images
+      foreign_key_table: directus_files
       foreign_key_column: id
   - collection: editorial_feature
     field: text
@@ -3756,7 +3803,7 @@ fields:
                 softLength: 80
                 trim: true
         limit: 3
-        template: "{{text}}"
+        template: '{{text}}'
       readonly: false
       required: false
       sort: null
@@ -3794,7 +3841,7 @@ fields:
       group: null
       hidden: false
       interface: input
-      note: "Copy the link in Spotify: Share → Copy link."
+      note: 'Copy the link in Spotify: Share → Copy link.'
       options:
         placeholder: https://open.spotify.com/playlist/…
         trim: true
@@ -3867,36 +3914,37 @@ fields:
       foreign_key_table: null
       foreign_key_column: null
   - collection: event_submissions
-    field: category
-    type: string
+    field: categories
+    type: json
     meta:
       collection: event_submissions
       conditions: null
       display: null
       display_options: null
-      field: category
+      field: categories
       group: null
       hidden: false
-      interface: input
-      note: null
+      interface: tags
+      note: Category names, as chosen in the form.
       options: null
       readonly: false
       required: true
       sort: null
-      special: null
+      special:
+        - cast-json
       translations: null
       validation: null
       validation_message: null
       width: half
     schema:
-      name: category
+      name: categories
       table: event_submissions
-      data_type: character varying
+      data_type: json
       default_value: null
-      max_length: 255
+      max_length: null
       numeric_precision: null
       numeric_scale: null
-      is_nullable: false
+      is_nullable: true
       is_unique: false
       is_primary_key: false
       is_generated: false
@@ -4058,44 +4106,6 @@ fields:
       foreign_key_table: null
       foreign_key_column: null
   - collection: event_submissions
-    field: description
-    type: text
-    meta:
-      collection: event_submissions
-      conditions: null
-      display: null
-      display_options: null
-      field: description
-      group: null
-      hidden: false
-      interface: input-multiline
-      note: null
-      options: null
-      readonly: false
-      required: false
-      sort: null
-      special: null
-      translations: null
-      validation: null
-      validation_message: null
-      width: full
-    schema:
-      name: description
-      table: event_submissions
-      data_type: text
-      default_value: null
-      max_length: null
-      numeric_precision: null
-      numeric_scale: null
-      is_nullable: true
-      is_unique: false
-      is_primary_key: false
-      is_generated: false
-      generation_expression: null
-      has_auto_increment: false
-      foreign_key_table: null
-      foreign_key_column: null
-  - collection: event_submissions
     field: external_url
     type: string
     meta:
@@ -4123,6 +4133,44 @@ fields:
       data_type: character varying
       default_value: null
       max_length: 2048
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: event_submissions
+    field: extra_description
+    type: text
+    meta:
+      collection: event_submissions
+      conditions: null
+      display: null
+      display_options: null
+      field: extra_description
+      group: null
+      hidden: false
+      interface: input-multiline
+      note: Shown under the title in the calendar.
+      options: null
+      readonly: false
+      required: false
+      sort: null
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: extra_description
+      table: event_submissions
+      data_type: text
+      default_value: null
+      max_length: null
       numeric_precision: null
       numeric_scale: null
       is_nullable: true
@@ -4172,6 +4220,45 @@ fields:
       has_auto_increment: false
       foreign_key_table: null
       foreign_key_column: null
+  - collection: event_submissions
+    field: image
+    type: uuid
+    meta:
+      collection: event_submissions
+      conditions: null
+      display: image
+      display_options: null
+      field: image
+      group: null
+      hidden: false
+      interface: file-image
+      note: Uploaded with the form. Add alt text on the file before approving.
+      options: null
+      readonly: false
+      required: false
+      sort: null
+      special:
+        - file
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: image
+      table: event_submissions
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: directus_files
+      foreign_key_column: id
   - collection: event_submissions
     field: start_date
     type: timestamp
@@ -4331,6 +4418,46 @@ fields:
       has_auto_increment: false
       foreign_key_table: null
       foreign_key_column: null
+  - collection: event_submissions
+    field: weekly_event
+    type: uuid
+    meta:
+      collection: event_submissions
+      conditions: null
+      display: related-values
+      display_options: null
+      field: weekly_event
+      group: null
+      hidden: false
+      interface: select-dropdown-m2o
+      note: Created automatically when the submission is approved.
+      options:
+        template: '{{title}}'
+      readonly: true
+      required: false
+      sort: null
+      special:
+        - m2o
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: weekly_event
+      table: event_submissions
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: weekly_events
+      foreign_key_column: id
   - collection: frontpage_add_event
     field: button_label
     type: string
@@ -4655,7 +4782,7 @@ fields:
                 placeholder: Stay tuned!
                 trim: true
         limit: 6
-        template: "{{label}}"
+        template: '{{label}}'
       readonly: false
       required: false
       sort: null
@@ -4791,7 +4918,7 @@ fields:
                 softLength: 14
                 trim: true
         limit: 6
-        template: "{{word}}"
+        template: '{{word}}'
       readonly: false
       required: false
       sort: null
@@ -4812,160 +4939,6 @@ fields:
       is_nullable: true
       is_unique: false
       is_primary_key: false
-      is_generated: false
-      generation_expression: null
-      has_auto_increment: false
-      foreign_key_table: null
-      foreign_key_column: null
-  - collection: images
-    field: alt
-    type: string
-    meta:
-      collection: images
-      conditions: null
-      display: null
-      display_options: null
-      field: alt
-      group: null
-      hidden: false
-      interface: input
-      note: null
-      options: null
-      readonly: false
-      required: false
-      sort: null
-      special: null
-      translations: null
-      validation: null
-      validation_message: null
-      width: full
-    schema:
-      name: alt
-      table: images
-      data_type: character varying
-      default_value: null
-      max_length: 255
-      numeric_precision: null
-      numeric_scale: null
-      is_nullable: true
-      is_unique: false
-      is_primary_key: false
-      is_generated: false
-      generation_expression: null
-      has_auto_increment: false
-      foreign_key_table: null
-      foreign_key_column: null
-  - collection: images
-    field: copyright
-    type: string
-    meta:
-      collection: images
-      conditions: null
-      display: null
-      display_options: null
-      field: copyright
-      group: null
-      hidden: false
-      interface: input
-      note: null
-      options: null
-      readonly: false
-      required: false
-      sort: null
-      special: null
-      translations: null
-      validation: null
-      validation_message: null
-      width: full
-    schema:
-      name: copyright
-      table: images
-      data_type: character varying
-      default_value: null
-      max_length: 255
-      numeric_precision: null
-      numeric_scale: null
-      is_nullable: true
-      is_unique: false
-      is_primary_key: false
-      is_generated: false
-      generation_expression: null
-      has_auto_increment: false
-      foreign_key_table: null
-      foreign_key_column: null
-  - collection: images
-    field: file
-    type: uuid
-    meta:
-      collection: images
-      conditions: null
-      display: null
-      display_options: null
-      field: file
-      group: null
-      hidden: false
-      interface: file
-      note: null
-      options: null
-      readonly: false
-      required: false
-      sort: null
-      special:
-        - file
-      translations: null
-      validation: null
-      validation_message: null
-      width: full
-    schema:
-      name: file
-      table: images
-      data_type: uuid
-      default_value: null
-      max_length: null
-      numeric_precision: null
-      numeric_scale: null
-      is_nullable: true
-      is_unique: false
-      is_primary_key: false
-      is_generated: false
-      generation_expression: null
-      has_auto_increment: false
-      foreign_key_table: directus_files
-      foreign_key_column: id
-  - collection: images
-    field: id
-    type: uuid
-    meta:
-      collection: images
-      conditions: null
-      display: null
-      display_options: null
-      field: id
-      group: null
-      hidden: true
-      interface: input
-      note: null
-      options: null
-      readonly: true
-      required: false
-      sort: null
-      special:
-        - uuid
-      translations: null
-      validation: null
-      validation_message: null
-      width: full
-    schema:
-      name: id
-      table: images
-      data_type: uuid
-      default_value: null
-      max_length: null
-      numeric_precision: null
-      numeric_scale: null
-      is_nullable: false
-      is_unique: true
-      is_primary_key: true
       is_generated: false
       generation_expression: null
       has_auto_increment: false
@@ -5528,7 +5501,7 @@ fields:
       conditions: null
       display: related-values
       display_options:
-        template: "{{categories_id.name}}"
+        template: '{{categories_id.name}}'
       field: categories
       group: null
       hidden: false
@@ -5536,7 +5509,7 @@ fields:
       note: null
       options:
         enableCreate: false
-        template: "{{categories_id.name}}"
+        template: '{{categories_id.name}}'
       readonly: false
       required: true
       sort: 9
@@ -5707,19 +5680,19 @@ fields:
     meta:
       collection: weekly_events
       conditions: null
-      display: null
+      display: image
       display_options: null
       field: image
       group: null
       hidden: false
-      interface: select-dropdown-m2o
-      note: null
+      interface: file-image
+      note: Upload or pick an image. Alt text and copyright are set on the file.
       options: null
       readonly: false
       required: false
       sort: null
       special:
-        - m2o
+        - file
       translations: null
       validation: null
       validation_message: null
@@ -5738,7 +5711,7 @@ fields:
       is_generated: false
       generation_expression: null
       has_auto_increment: false
-      foreign_key_table: images
+      foreign_key_table: directus_files
       foreign_key_column: id
   - collection: weekly_events
     field: start_date
@@ -5870,14 +5843,14 @@ fields:
       conditions: null
       display: related-values
       display_options:
-        template: "{{name}}"
+        template: '{{name}}'
       field: venue
       group: null
       hidden: false
       interface: select-dropdown-m2o
       note: null
       options:
-        template: "{{name}}"
+        template: '{{name}}'
       readonly: false
       required: true
       sort: 6
@@ -6041,13 +6014,13 @@ relations:
       on_delete: SET NULL
   - collection: big_events
     field: image
-    related_collection: images
+    related_collection: directus_files
     meta:
       junction_field: null
       many_collection: big_events
       many_field: image
       one_allowed_collections: null
-      one_collection: images
+      one_collection: directus_files
       one_collection_field: null
       one_deselect_action: nullify
       one_field: null
@@ -6055,7 +6028,7 @@ relations:
     schema:
       table: big_events
       column: image
-      foreign_key_table: images
+      foreign_key_table: directus_files
       foreign_key_column: id
       constraint_name: big_events_image_foreign
       on_update: NO ACTION
@@ -6121,95 +6094,11 @@ relations:
       sort_field: null
   - collection: block_image
     field: image
-    related_collection: images
+    related_collection: directus_files
     meta:
       junction_field: null
       many_collection: block_image
       many_field: image
-      one_allowed_collections: null
-      one_collection: images
-      one_collection_field: null
-      one_deselect_action: nullify
-      one_field: null
-      sort_field: null
-    schema:
-      table: block_image
-      column: image
-      foreign_key_table: images
-      foreign_key_column: id
-      constraint_name: block_image_image_foreign
-      on_update: NO ACTION
-      on_delete: SET NULL
-  - collection: editorial_city_moment
-    field: image
-    related_collection: images
-    meta:
-      junction_field: null
-      many_collection: editorial_city_moment
-      many_field: image
-      one_allowed_collections: null
-      one_collection: images
-      one_collection_field: null
-      one_deselect_action: nullify
-      one_field: null
-      sort_field: null
-    schema:
-      table: editorial_city_moment
-      column: image
-      foreign_key_table: images
-      foreign_key_column: id
-      constraint_name: editorial_city_moment_image_foreign
-      on_update: NO ACTION
-      on_delete: SET NULL
-  - collection: editorial_cover
-    field: image
-    related_collection: images
-    meta:
-      junction_field: null
-      many_collection: editorial_cover
-      many_field: image
-      one_allowed_collections: null
-      one_collection: images
-      one_collection_field: null
-      one_deselect_action: nullify
-      one_field: null
-      sort_field: null
-    schema:
-      table: editorial_cover
-      column: image
-      foreign_key_table: images
-      foreign_key_column: id
-      constraint_name: editorial_cover_image_foreign
-      on_update: NO ACTION
-      on_delete: SET NULL
-  - collection: editorial_feature
-    field: image
-    related_collection: images
-    meta:
-      junction_field: null
-      many_collection: editorial_feature
-      many_field: image
-      one_allowed_collections: null
-      one_collection: images
-      one_collection_field: null
-      one_deselect_action: nullify
-      one_field: null
-      sort_field: null
-    schema:
-      table: editorial_feature
-      column: image
-      foreign_key_table: images
-      foreign_key_column: id
-      constraint_name: editorial_feature_image_foreign
-      on_update: NO ACTION
-      on_delete: SET NULL
-  - collection: images
-    field: file
-    related_collection: directus_files
-    meta:
-      junction_field: null
-      many_collection: images
-      many_field: file
       one_allowed_collections: null
       one_collection: directus_files
       one_collection_field: null
@@ -6217,22 +6106,127 @@ relations:
       one_field: null
       sort_field: null
     schema:
-      table: images
-      column: file
+      table: block_image
+      column: image
       foreign_key_table: directus_files
       foreign_key_column: id
-      constraint_name: images_file_foreign
+      constraint_name: block_image_image_foreign
+      on_update: NO ACTION
+      on_delete: SET NULL
+  - collection: editorial_city_moment
+    field: image
+    related_collection: directus_files
+    meta:
+      junction_field: null
+      many_collection: editorial_city_moment
+      many_field: image
+      one_allowed_collections: null
+      one_collection: directus_files
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: null
+      sort_field: null
+    schema:
+      table: editorial_city_moment
+      column: image
+      foreign_key_table: directus_files
+      foreign_key_column: id
+      constraint_name: editorial_city_moment_image_foreign
+      on_update: NO ACTION
+      on_delete: SET NULL
+  - collection: editorial_cover
+    field: image
+    related_collection: directus_files
+    meta:
+      junction_field: null
+      many_collection: editorial_cover
+      many_field: image
+      one_allowed_collections: null
+      one_collection: directus_files
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: null
+      sort_field: null
+    schema:
+      table: editorial_cover
+      column: image
+      foreign_key_table: directus_files
+      foreign_key_column: id
+      constraint_name: editorial_cover_image_foreign
+      on_update: NO ACTION
+      on_delete: SET NULL
+  - collection: editorial_feature
+    field: image
+    related_collection: directus_files
+    meta:
+      junction_field: null
+      many_collection: editorial_feature
+      many_field: image
+      one_allowed_collections: null
+      one_collection: directus_files
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: null
+      sort_field: null
+    schema:
+      table: editorial_feature
+      column: image
+      foreign_key_table: directus_files
+      foreign_key_column: id
+      constraint_name: editorial_feature_image_foreign
+      on_update: NO ACTION
+      on_delete: SET NULL
+  - collection: event_submissions
+    field: image
+    related_collection: directus_files
+    meta:
+      junction_field: null
+      many_collection: event_submissions
+      many_field: image
+      one_allowed_collections: null
+      one_collection: directus_files
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: null
+      sort_field: null
+    schema:
+      table: event_submissions
+      column: image
+      foreign_key_table: directus_files
+      foreign_key_column: id
+      constraint_name: event_submissions_image_foreign
+      on_update: NO ACTION
+      on_delete: SET NULL
+  - collection: event_submissions
+    field: weekly_event
+    related_collection: weekly_events
+    meta:
+      junction_field: null
+      many_collection: event_submissions
+      many_field: weekly_event
+      one_allowed_collections: null
+      one_collection: weekly_events
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: null
+      sort_field: null
+    schema:
+      table: event_submissions
+      column: weekly_event
+      foreign_key_table: weekly_events
+      foreign_key_column: id
+      constraint_name: event_submissions_weekly_event_foreign
       on_update: NO ACTION
       on_delete: SET NULL
   - collection: weekly_events
     field: image
-    related_collection: images
+    related_collection: directus_files
     meta:
       junction_field: null
       many_collection: weekly_events
       many_field: image
       one_allowed_collections: null
-      one_collection: images
+      one_collection: directus_files
       one_collection_field: null
       one_deselect_action: nullify
       one_field: null
@@ -6240,7 +6234,7 @@ relations:
     schema:
       table: weekly_events
       column: image
-      foreign_key_table: images
+      foreign_key_table: directus_files
       foreign_key_column: id
       constraint_name: weekly_events_image_foreign
       on_update: NO ACTION

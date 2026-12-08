@@ -1,7 +1,7 @@
 import { DIRECTUS_URL } from '$app/env/private';
 import type { ImageBlock } from '#lib/types.js';
 
-/** Et billede fra samlingen "images" (alt + copyright) med filens mål, som JSON fra databasen */
+/** En fil fra d9's filbibliotek med alt-tekst, copyright og mål, som JSON fra databasen */
 export type ImageJson = {
 	file: string;
 	alt: string | null;
@@ -11,14 +11,13 @@ export type ImageJson = {
 } | null;
 
 /**
- * SQL, der slår et billede op ud fra en kolonne med et id fra "images", fx imageJson('e.image').
+ * SQL, der slår et billede op ud fra en kolonne med et fil-id, fx imageJson('e.image').
  * Kolonnenavnet står altid fast i koden og kommer aldrig fra brugeren.
  */
 export const imageJson = (column: string) => `(
-	SELECT json_build_object('file', f.id, 'alt', i.alt, 'copyright', i.copyright, 'width', f.width, 'height', f.height)
-	  FROM images i
-	  JOIN directus_files f ON f.id = i.file
-	 WHERE i.id = ${column}
+	SELECT json_build_object('file', f.id, 'alt', f.alt, 'copyright', f.copyright, 'width', f.width, 'height', f.height)
+	  FROM directus_files f
+	 WHERE f.id = ${column}
 )`;
 
 /** Directus skalerer og konverterer billedet til WebP i den ønskede bredde */
