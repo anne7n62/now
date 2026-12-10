@@ -1,7 +1,4 @@
-<!--
-	Fejlside for hele sitet. 404 = siden findes ikke, alt andet = noget gik galt hos os.
-	Header og footer kommer fra +layout.svelte, så man altid kan navigere videre.
--->
+<!-- fejlside, 404 eller noget gik galt -->
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';

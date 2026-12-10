@@ -10,7 +10,7 @@
 	import WeekCalendar from '#lib/components/sections/WeekCalendar.svelte';
 	import AddEventCta from '#lib/components/sections/AddEventCta.svelte';
 
-	// Data fra +page.server.ts (events og kategorier fra CMS'et)
+	// data fra +page.server.ts
 	let { data }: PageProps = $props();
 
 	//alle uger, filteres aldrig og skal bruge af uge-knapperne i toolbar

@@ -1,4 +1,4 @@
-<!-- Stort billede i fuld bredde med fotografens navn på billedet og billedtekst under -->
+<!-- stort billede med fotograf og billedtekst -->
 <script lang="ts">
 	import type { CityMoment } from '#lib/types.js';
 

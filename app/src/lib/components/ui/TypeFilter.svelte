@@ -1,9 +1,4 @@
-<!--
-	Kategori-dropdown. Knappen ligner uge-filtrene (firkantet, sort kant, pink når aktiv).
-	Valgmulighederne vises som piller – samme form som kategori-tags i rækkerne,
-	så man vælger "det tag, man ser på eventsne".
-	Tastatur: Enter/mellemrum åbner, pil op/ned flytter, Escape lukker.
--->
+<!-- kategori dropdown -->
 <script lang="ts">
 	import { Check, ChevronDown } from '@lucide/svelte';
 	import { tick } from 'svelte';
@@ -11,7 +6,7 @@
 	import { prefersReducedMotion } from 'svelte/motion';
 	import type { Category } from '#lib/types.js';
 
-	// Kategorierne kommer fra CMS'et via +page.server.ts
+	// kategorier fra cms
 	let { categories, value = $bindable() }: { categories: Category[]; value: Category | 'all' } =
 		$props();
 
@@ -66,7 +61,7 @@
 		}
 	}
 
-	// Luk ved klik udenfor eller når fokus forlader komponenten (Tab væk)
+	// luk ved klik udenfor eller tab væk
 	function onpointerdown(e: PointerEvent) {
 		if (open && !root.contains(e.target as Node)) open = false;
 	}
@@ -85,7 +80,7 @@
 		aria-controls="{id}-list"
 		onclick={toggle}
 		class={[
-			'flex cursor-pointer items-center gap-1.5 border border-ink py-0.5 pr-1.5 pl-2.5 max-lg:min-h-9 max-lg:pr-2.5 max-lg:pl-3.5 text-filter whitespace-nowrap text-ink-soft transition-colors',
+			'flex cursor-pointer items-center gap-1.5 border border-ink py-0.5 pr-1.5 pl-2.5 text-filter whitespace-nowrap text-ink-soft transition-colors max-lg:min-h-9 max-lg:pr-2.5 max-lg:pl-3.5',
 			value !== 'all' ? 'bg-pink' : 'hover:bg-pink/50'
 		]}
 	>
@@ -115,7 +110,9 @@
 							onclick={() => select(option.value)}
 							class={[
 								'flex w-full cursor-pointer items-center justify-between gap-4 rounded-full border px-2.5 py-0.5 text-filter whitespace-nowrap text-ink-soft transition-colors',
-								selected ? 'border-ink bg-pink' : 'border-ink/0 hover:border-ink focus-visible:border-ink'
+								selected
+									? 'border-ink bg-pink'
+									: 'border-ink/0 hover:border-ink focus-visible:border-ink'
 							]}
 						>
 							{option.label}

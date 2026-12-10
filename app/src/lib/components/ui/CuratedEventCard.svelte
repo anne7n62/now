@@ -1,4 +1,4 @@
-<!-- Kort i "Let's plan some [BIG] plans". Hele kortet er et link til event-siden. -->
+<!-- kort i big plans, hele kortet er et link -->
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import EventImage from '#lib/components/ui/EventImage.svelte';

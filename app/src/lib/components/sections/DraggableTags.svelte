@@ -23,7 +23,7 @@
 	onMount(() => {
 		let instances: { kill: () => void }[] = [];
 
-		// GSAP indlæses kun i browseren
+		// gsap kun i browseren
 		(async () => {
 			const { gsap } = await import('gsap');
 			const { Draggable } = await import('gsap/Draggable');

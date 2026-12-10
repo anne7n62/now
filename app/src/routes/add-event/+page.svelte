@@ -310,6 +310,7 @@
 								id="email"
 								label="Email"
 								hint="Only used if we have questions."
+								hintBelow
 								error={errors.email}
 								required
 							>
@@ -349,7 +350,7 @@
 							{/if}
 						</div>
 
-						<!-- Spam-fælde: skjult for mennesker, udfyldes kun af robotter -->
+						<!-- spam-fælde -->
 						<div aria-hidden="true" class="absolute -left-[9999px]">
 							<label>
 								Website <input name="website" type="text" tabindex="-1" autocomplete="off" />

@@ -1,4 +1,4 @@
-// Kategorierne kommer nu fra databasen, så de er ikke en fast liste længere
+// kategorier kommer fra databasen
 export type Category = string;
 
 export type ImageBlock = {
@@ -10,7 +10,7 @@ export type ImageBlock = {
 };
 
 export type CalendarEvent = {
-	id: string; // UUID fra CMS'et
+	id: string;
 	title: string;
 	extraDescription: string | null;
 	categories: Category[];
@@ -60,10 +60,10 @@ export type ContentBlock =
 	| { id: string; type: 'quote'; text: string; author: string | null }
 	| { id: string; type: 'image'; image: ImageBlock; caption: string | null };
 
-/** Det mindste, forrige/næste-knapperne skal bruge */
+/** det som forrige/næste-knapperne skal bruge */
 export type BigEventTeaser = Pick<BigEvent, 'slug' | 'title' | 'date'>;
 
-/** Overskrift i to dele: sans + serif-accent, fx "Let's plan" + "some" */
+/** overskrift i to dele: sans + serif */
 export type SplitHeading = {
 	text: string;
 	accent: string;
@@ -91,7 +91,7 @@ export type Spotlight = {
 	cta: EventLink | null;
 };
 
-/** Editorial-siden. Hver sektion er sin egen singleton i CMS'et. */
+/** editorial-siden, hver sektion er en singleton i cms */
 export type Editorial = {
 	issue: number;
 	year: number; // året ugerne hører til
@@ -101,16 +101,16 @@ export type Editorial = {
 	coverImage: ImageBlock;
 	coverCaption: string | null;
 	note: string; // editor's note
-	curatedEvents: BigEvent[]; // de næste big events, se BIG_PLANS_COUNT
+	curatedEvents: BigEvent[]; // de næste big events
 	localVoice: Quote;
 	cityMoment: CityMoment;
 	spotlight: Spotlight;
 	manifesto: { title: string; text: string };
 	playlist: Playlist | null;
-	question: SplitHeading | null; // månedens spørgsmål – læserne svarer via formularen
+	question: SplitHeading | null; // månedens spørgsmål
 };
 
-/** "Sound of the issue": en Spotify-playliste med redaktionens egne udvalgte numre */
+/** sound of the issue: spotify-playliste */
 export type Playlist = {
 	title: string;
 	url: string; // almindeligt Spotify-delingslink, fx https://open.spotify.com/playlist/…
@@ -118,21 +118,21 @@ export type Playlist = {
 	picks: string[]; // max 3 korte linjer
 };
 
-/** Billetten under kalenderen på forsiden */
+/** billetten under kalenderen på forsiden */
 export type AddEventCta = {
 	title: SplitHeading;
 	text: string | null;
 	buttonLabel: string;
 };
 
-/** Den blå sektion nederst på forsiden */
+/** blå sektion nederst på forsiden */
 export type Announcement = {
 	eyebrow: string;
 	text: string;
 	tags: string[]; // max 6
 };
 
-/** Et godkendt læsersvar på månedens spørgsmål */
+/** godkendt læsersvar */
 export type ReaderAnswer = {
 	id: string;
 	answer: string;

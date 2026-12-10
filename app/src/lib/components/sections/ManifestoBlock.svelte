@@ -1,8 +1,4 @@
-<!--
-	NOW manifesto i en farvet billet (samme hakkede hjørner som event-siden og formularen).
-	Ved hover drejer billetten og alt indhold lidt – samme bevægelse som knapperne, bare større flade.
-	Nederst en opfordring til at få sit event i kalenderen, som leder videre til Add Event.
--->
+<!-- manifest i en billet, drejer ved hover -->
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import TicketFrame from '#lib/components/ui/TicketFrame.svelte';

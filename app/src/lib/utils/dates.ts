@@ -1,6 +1,6 @@
 import type { CalendarEvent, WeekGroup } from '#lib/types.js';
 
-/** '2026-11-19' → Date at local midnight. Adding 'T00:00' avoids the day shifting because of time zones. */
+/** dato uden tidszone-problemer */
 export function toDate(date: string): Date {
 	return new Date(`${date}T00:00`);
 }
@@ -15,7 +15,7 @@ export function getIsoWeek(date: Date): { week: number; year: number } {
 	return { week, year: d.getUTCFullYear() };
 }
 
-/** Mandagen i en ISO-uge (UTC). 4. januar ligger altid i uge 1, så ugens mandag findes ud fra den */
+/** mandag i en iso-uge */
 function isoWeekMonday(year: number, week: number): Date {
 	const jan4 = new Date(Date.UTC(year, 0, 4));
 	const monday = new Date(jan4);
@@ -23,7 +23,7 @@ function isoWeekMonday(year: number, week: number): Date {
 	return monday;
 }
 
-/** Fra–til-dato: '23–29 Nov' i samme måned, ellers '30 Nov – 6 Dec' */
+/** fra-til dato */
 function formatSpan(from: Date, to: Date): string {
 	const month = (d: Date) =>
 		new Intl.DateTimeFormat('en-GB', { month: 'short', timeZone: 'UTC' }).format(d);
@@ -33,15 +33,12 @@ function formatSpan(from: Date, to: Date): string {
 		: `${from.getUTCDate()} ${month(from)} – ${to.getUTCDate()} ${month(to)}`;
 }
 
-/** ISO-uge → mandag til søndag, fx (2026, 48) → '23–29 Nov', (2026, 49) → '30 Nov – 6 Dec' */
+/** iso-uge til mandag-søndag */
 export function formatWeekRange(year: number, week: number): string {
 	return formatWeeksRange(year, [week]);
 }
 
-/**
- * Flere ISO-uger i rækkefølge → første mandag til sidste søndag, fx (2026, [45, 46, 47, 48]) → '2–29 Nov'.
- * Krydser ugerne nytår, fx [52, 53, 1], hører den sidste uge til næste år.
- */
+/** flere uger til første mandag - sidste søndag */
 export function formatWeeksRange(year: number, weeks: number[]): string {
 	if (!weeks.length) return '';
 	const first = weeks[0];
@@ -52,7 +49,7 @@ export function formatWeeksRange(year: number, weeks: number[]): string {
 	return formatSpan(monday, sunday);
 }
 
-/** '2026-11-19' → 'Thu 19' */
+/** fx 'Thu 19' */
 export function formatDay(date: string): string {
 	return new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric' }).format(
 		toDate(date)
@@ -75,13 +72,13 @@ export function groupByWeek(events: CalendarEvent[]): WeekGroup[] {
 	return [...groups.values()];
 }
 
-/** Returnerer de næste `count` uger fra i dag. Events før i dag sorteres fra. */
+/** de næste uger fra i dag */
 export function getUpcomingWeeks(
 	events: CalendarEvent[],
 	count = 4,
 	today = new Date()
 ): WeekGroup[] {
-	// Fjern events, der allerede har fundet sted ('YYYY-MM-DD' kan sammenlignes som tekst)
+	// fjern events der er overstået
 	const todayStr = todayKey(today);
 	const upcoming = events.filter((event) => event.date >= todayStr);
 

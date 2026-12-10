@@ -1,7 +1,4 @@
-<!--
-	Citat med afsender. Bruges til "local voice" (med overskrift og playlist-link).
-	Kan også vise en lille overskrift (eyebrow) i stedet for en stor.
--->
+<!-- citat med afsender -->
 <script lang="ts">
 	import { ArrowUpRight } from '@lucide/svelte';
 	import type { Quote } from '#lib/types.js';

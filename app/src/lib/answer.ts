@@ -1,5 +1,4 @@
-// Validering af svar på månedens spørgsmål (Editorial). Delt fil uden server-afhængigheder,
-// så grænserne kan vises i formularen. Selve valideringen kører i form-action på serveren.
+// validering af svar på månedens spørgsmål
 
 export type AnswerValues = {
 	answer: string;

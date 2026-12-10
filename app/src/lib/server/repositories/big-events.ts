@@ -30,10 +30,10 @@ const SELECT = `
 	  JOIN categories c ON c.id = e.category
 	  JOIN venues v     ON v.id = e.venue`;
 
-// Et event med slutdato vises, til slutdatoen er overstået
+// vises til slutdatoen er overstået
 const UPCOMING = `COALESCE(e.end_date, (e.start_date ${LOCAL})::date) >= (now() ${LOCAL})::date`;
 
-/** Links fra CMS'ets liste. Rækker uden tekst eller link springes over. */
+/** links fra cms, tomme springes over */
 function cleanLinks(value: unknown): EventLink[] {
 	if (!Array.isArray(value)) return [];
 	return value
@@ -60,7 +60,7 @@ type BlockRow = {
 	variant: 'primary' | 'secondary' | null;
 };
 
-/** Indholdsblokkene under teksten, i den rækkefølge redaktøren har lagt dem */
+/** indholdsblokke i rækkefølge */
 async function findBlocks(eventId: string): Promise<ContentBlock[]> {
 	const { rows } = await pool.query<BlockRow>(
 		`SELECT b.id, b.collection,
@@ -107,7 +107,7 @@ async function findBlocks(eventId: string): Promise<ContentBlock[]> {
 	});
 }
 
-/** De næste kommende big events i datoorden. Et event med slutdato vises, til det er slut. */
+/** de næste big events */
 export async function findUpcomingEvents(limit: number): Promise<BigEvent[]> {
 	const { rows } = await pool.query<BigEventRow>(
 		`${SELECT}
@@ -119,7 +119,7 @@ export async function findUpcomingEvents(limit: number): Promise<BigEvent[]> {
 	return rows.map((row) => toEvent(row));
 }
 
-/** Et publiceret event ud fra sluggen, med forrige og næste i datoorden. null, hvis det ikke findes. */
+/** event ud fra slug med forrige og næste */
 export async function findBigEvent(slug: string) {
 	const { rows } = await pool.query<BigEventRow>(
 		`${SELECT}

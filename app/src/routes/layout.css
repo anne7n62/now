@@ -16,10 +16,10 @@
 }
 :root {
 	--gutter: 1rem;
-	/* Største bredde på indholdet. Baggrunde, billeder og vandrette streger går stadig helt ud */
+	/* max bredde på indhold */
 	--content-max: 1440px;
 
-	/* Stiplet streg – bruges af TicketFrame og dashed-* utilities nedenfor */
+	/* stiplet streg */
 	--dash: 6px;
 	--dash-gap: 5px;
 	--dash-width: 1.5px;
@@ -53,17 +53,14 @@
 	}
 }
 
-/* Container: holder indholdet i en sektion inden for --content-max, centreret */
+/* holder indhold inden for --content-max */
 @utility container-content {
 	width: 100%;
 	max-width: var(--content-max);
 	margin-inline: auto;
 }
 
-/*
-	Til sektioner delt i to, hvor billedet går helt ud til kanten i den ene side:
-	tekst-kolonnen får samme kant som container-content i den anden side.
-*/
+/* til sektioner delt i to: tekst får samme kant som container-content */
 @utility pl-content {
 	padding-left: max(var(--gutter), (100vw - var(--content-max)) / 2);
 }
@@ -96,6 +93,16 @@
 	background-position: top, bottom;
 	background-repeat: no-repeat;
 	background-origin: border-box;
+}
+
+/* to stiplede kanter op ad hinanden: kun én streg */
+:is(.dashed-y, .dashed-b) + .dashed-y {
+	border-top-width: 0;
+	background-image: none, var(--dash-line);
+}
+:is(.dashed-y, .dashed-b) + .dashed-t {
+	border-top-width: 0;
+	background-image: none;
 }
 
 /* FONTSTLES */

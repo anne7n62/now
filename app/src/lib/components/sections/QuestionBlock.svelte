@@ -1,7 +1,4 @@
-<!--
-	Månedens spørgsmål: godkendte læsersvar til venstre, formular til højre.
-	Svar gemmes med status 'new' og vises først, når en redaktør har godkendt dem i CMS'et.
--->
+<!-- månedens spørgsmål: svar til venstre, formular til højre -->
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { tick } from 'svelte';
@@ -31,7 +28,7 @@
 	const errors = $derived(form?.errors ?? {});
 	const used = $derived(typed ?? values?.answer?.length ?? 0);
 
-	// Svarene skifter farve og hælder lidt, som sedler på en opslagstavle
+	// svarene får forskellige farver og hælder
 	const notes = [
 		'bg-pink -rotate-2',
 		'bg-butter rotate-1',
@@ -179,7 +176,7 @@
 						{/if}
 					</div>
 
-					<!-- Spam-fælde: skjult for mennesker, udfyldes kun af robotter -->
+					<!-- spam-fælde -->
 					<div aria-hidden="true" class="absolute -left-[9999px]">
 						<label>
 							Website <input name="website" type="text" tabindex="-1" autocomplete="off" />

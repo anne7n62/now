@@ -17,7 +17,7 @@ export const actions = {
 	default: async ({ request }) => {
 		const data = await request.formData();
 
-		// Skjult felt, som kun spam-robotter udfylder. De får en "succes", men intet gemmes.
+		// skjult felt kun bots udfylder
 		if (String(data.get('website') ?? '').trim()) return { success: true };
 
 		const categories = await findCategoryNames();

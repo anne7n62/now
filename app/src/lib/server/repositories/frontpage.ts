@@ -2,7 +2,7 @@ import { pool } from '#lib/server/db.js';
 import { cleanCoverWords } from '#lib/cover.js';
 import type { AddEventCta, Announcement } from '#lib/types.js';
 
-/** Ordene, der snurrer i forsidens overskrift (singleton "frontpage_cover" i CMS'et) */
+/** ordene der snurrer på forsiden */
 export async function findCoverWords(): Promise<string[]> {
 	const { rows } = await pool.query<{ spin_words: unknown }>(
 		`SELECT spin_words FROM frontpage_cover LIMIT 1`
@@ -10,7 +10,7 @@ export async function findCoverWords(): Promise<string[]> {
 	return cleanCoverWords(rows[0]?.spin_words);
 }
 
-/** Billetten under kalenderen (singleton "frontpage_add_event"). null skjuler den. */
+/** billetten under kalenderen, null skjuler den */
 export async function findAddEventCta(): Promise<AddEventCta | null> {
 	const { rows } = await pool.query<{
 		title: string | null;
@@ -30,7 +30,7 @@ export async function findAddEventCta(): Promise<AddEventCta | null> {
 
 export const ANNOUNCEMENT_TAGS = { max: 6, maxLength: 20 };
 
-/** Den blå sektion nederst (singleton "frontpage_announcement"). null skjuler den. */
+/** blå sektion nederst, null skjuler den */
 export async function findAnnouncement(): Promise<Announcement | null> {
 	const { rows } = await pool.query<{ eyebrow: string | null; text: string | null; tags: unknown }>(
 		`SELECT eyebrow, text, tags FROM frontpage_announcement LIMIT 1`
@@ -39,7 +39,7 @@ export async function findAnnouncement(): Promise<Announcement | null> {
 	const row = rows[0];
 	if (!row?.text) return null;
 
-	// CMS'et advarer kun ved for lange tags, så grænsen håndhæves også her
+	// tjekker også længden på tags her
 	const tags = Array.isArray(row.tags)
 		? row.tags
 				.map((tag) => (typeof tag?.label === 'string' ? tag.label.trim() : ''))

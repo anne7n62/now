@@ -1,6 +1,4 @@
-// Validering af "Add event"-formularen. Delt fil (ingen server-afhængigheder), så grænserne
-// kan bruges i formularen. Selve valideringen kaldes i form-action på serveren og kan ikke omgås.
-// Felterne svarer til weekly_events, så en godkendt indsendelse kan blive til et event uden ændringer.
+// validering af add event formularen, kører på serveren
 
 export type SubmissionValues = {
 	title: string;
@@ -29,7 +27,7 @@ export const LIMITS = {
 	name: 100
 };
 
-/** Billeder fra formularen: JPG, PNG eller WebP på højst 10 MB */
+/** jpg, png eller webp, max 10 mb */
 export const IMAGE = {
 	maxBytes: 10 * 1024 * 1024,
 	types: ['image/jpeg', 'image/png', 'image/webp'],
@@ -58,7 +56,7 @@ export function validateSubmission(data: FormData, categories: string[], today: 
 		consent: data.get('consent') === 'on'
 	};
 
-	// Et tomt filfelt sendes som en fil uden navn og indhold
+	// tomt filfelt kommer som en tom fil
 	const file = data.get('image');
 	const image = file instanceof File && file.size > 0 ? file : null;
 

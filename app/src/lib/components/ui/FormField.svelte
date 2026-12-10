@@ -7,6 +7,7 @@
 		id,
 		label,
 		hint,
+		hintBelow = false,
 		error,
 		required = false,
 		class: className = '',
@@ -15,6 +16,7 @@
 		id: string;
 		label: string;
 		hint?: string;
+		hintBelow?: boolean;
 		error?: string;
 		required?: boolean;
 		class?: string;
@@ -31,10 +33,13 @@
 		{label}
 		{#if !required}<span class="text-meta font-normal text-ink-soft">(optional)</span>{/if}
 	</label>
-	{#if hint}
+	{#if hint && !hintBelow}
 		<p id="{id}-hint" class="text-meta text-ink-soft">{hint}</p>
 	{/if}
 	{@render children({ id, 'aria-describedby': describedby, 'aria-invalid': !!error })}
+	{#if hint && hintBelow}
+		<p id="{id}-hint" class="text-meta text-ink-soft">{hint}</p>
+	{/if}
 	{#if error}
 		<p id="{id}-error" class="text-details text-error">{error}</p>
 	{/if}

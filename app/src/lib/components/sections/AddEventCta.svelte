@@ -1,4 +1,4 @@
-<!-- Opfordring til at tilføje sit event. Står på forsiden lige under ugekalenderen. Teksten kommer fra CMS'et. -->
+<!-- tilføj dit event, under kalenderen -->
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import TicketFrame from '#lib/components/ui/TicketFrame.svelte';

@@ -14,7 +14,7 @@
 		class?: string;
 	} = $props();
 
-	// ca. 21 enheder pr. bogstav ved 30px fed skrift, plus luft i siderne
+	// bredde ud fra antal bogstaver
 	const width = $derived(Math.max(140, label.length * 21 + 40));
 </script>
 

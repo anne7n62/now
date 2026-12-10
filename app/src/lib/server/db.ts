@@ -1,4 +1,4 @@
-// Én fælles forbindelses-pool til PostgreSQL. Ligger i lib/server, så den aldrig kan ende i browseren.
+// forbindelse til postgres
 import pg from 'pg';
 import { DATABASE_URL } from '$app/env/private';
 

@@ -1,4 +1,4 @@
-<!-- Kunstner eller initiativ i fokus: tekst til venstre, billede til højre -->
+<!-- kunstner i fokus -->
 <script lang="ts">
 	import { ArrowUpRight } from '@lucide/svelte';
 	import LinkButton from '#lib/components/ui/LinkButton.svelte';
@@ -8,7 +8,7 @@
 	let { spotlight, instagramUrl }: { spotlight: Spotlight; instagramUrl: string } = $props();
 
 	const paragraphs = $derived(toParagraphs(spotlight.text));
-	// Links, der starter med "/", er sider på NOW (fx et event) og åbner i samme fane
+	// interne links åbner i samme fane
 	const ctaIsExternal = $derived(!spotlight.cta?.url.startsWith('/'));
 </script>
 

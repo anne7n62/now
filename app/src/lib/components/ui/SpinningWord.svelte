@@ -1,15 +1,11 @@
-<!--
-	Ord der snurrer som en enarmet tyveknægt og lander på et nyt ord.
-	Kører én runde, når siden åbner (hvert ord én gang, så tilbage til base-ordet), og står så stille.
-	Med musen over ordet snurrer det igen. Skærmlæsere hører kun base-ordet.
--->
+<!-- ord der snurrer, en runde når siden åbner og igen ved hover -->
 <script lang="ts">
 	import { tick } from 'svelte';
 	import { prefersReducedMotion } from 'svelte/motion';
 
 	let { words, base = 'moment' }: { words: string[]; base?: string } = $props();
 
-	// Starter på base-ordet; derefter styrer spinTo, hvad der står i strimlen
+	// starter på base-ordet
 	// svelte-ignore state_referenced_locally
 	let strip = $state<string[]>([base]);
 	let index = $state(0);
@@ -28,14 +24,14 @@
 		const current = strip[index];
 		const filler = shuffle(all.filter((word) => word !== target && word !== current)).slice(0, 4);
 
-		// Start fra det ord, der står nu, uden animation …
+		// start fra det nuværende ord
 		animate = false;
 		strip = [current, ...filler, target];
 		index = 0;
 		await tick();
 		column?.getBoundingClientRect();
 
-		// … og rul så ned til målet
+		// rul ned til målet
 		animate = true;
 		index = strip.length - 1;
 	}
@@ -72,10 +68,10 @@
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <span
 	aria-hidden="true"
-	class="relative inline-grid h-[1lh] overflow-hidden align-bottom"
+	class="relative -my-(--pad) inline-grid h-(--slot) overflow-hidden py-(--pad) align-bottom [--pad:0.25em] [--slot:calc(1lh+2*var(--pad))]"
 	onpointerenter={onHover}
 >
-	<!-- Alle ord usynligt oven i hinanden: giver plads til det længste ord -->
+	<!-- usynlige ord så der er plads til det længste -->
 	{#each all as word (word)}
 		<span class="invisible col-start-1 row-start-1 whitespace-nowrap">{word}</span>
 	{/each}
@@ -86,10 +82,10 @@
 			'absolute inset-x-0 top-0 flex flex-col',
 			animate && 'transition-transform duration-1400 ease-[cubic-bezier(.2,.9,.25,1.05)]'
 		]}
-		style:transform="translateY(calc({index} * -1lh))"
+		style:transform="translateY(calc({index} * -1 * var(--slot)))"
 	>
 		{#each strip as word, i (i)}
-			<span class="h-[1lh] whitespace-nowrap">{word}</span>
+			<span class="h-(--slot) py-(--pad) whitespace-nowrap">{word}</span>
 		{/each}
 	</span>
 </span>

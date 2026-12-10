@@ -6,7 +6,7 @@ import { BIG_PLANS_COUNT } from '#lib/big-plans.js';
 import { getIsoWeek } from '#lib/utils/dates.js';
 import type { Editorial, ImageBlock } from '#lib/types.js';
 
-/** Henter den ene række i en singleton. Navnet står fast i koden. */
+/** henter rækken i en singleton */
 async function single<T extends QueryResultRow>(sql: string): Promise<T | undefined> {
 	const { rows } = await pool.query<T>(`${sql} LIMIT 1`);
 	return rows[0];
@@ -14,19 +14,19 @@ async function single<T extends QueryResultRow>(sql: string): Promise<T | undefi
 
 const text = (value: string | null | undefined) => value?.trim() || null;
 
-/** Et billede er påkrævet i CMS'et. Mangler det alligevel, vises et tomt felt i stedet for en fejl. */
+/** tomt billede hvis det mangler */
 const requiredImage = (image: ImageJson, width: number): ImageBlock =>
 	toImage(image, width) ?? { src: '', alt: '', copyright: null, width: 1750, height: 1250 };
 
-/** Ugerne fra "Fra uge" til "Til uge". Krydser udgaven nytår, fx uge 51 til 2, tælles videre. */
+/** ugerne fra-til, også hen over nytår */
 function weekRange(year: number, start: number, end: number): number[] {
-	// 28. december ligger altid i årets sidste uge (52 eller 53)
+	// 28. december er altid i årets sidste uge
 	const weeksInYear = getIsoWeek(new Date(Date.UTC(year, 11, 28))).week;
 	const last = end >= start ? end : end + weeksInYear;
 	return Array.from({ length: last - start + 1 }, (_, i) => ((start + i - 1) % weeksInYear) + 1);
 }
 
-/** Tekster fra en liste i CMS'et, fx de tre "picks". Tomme rækker springes over. */
+/** tekster fra en liste i cms, tomme springes over */
 function pickStrings(value: unknown, key: string, max: number): string[] {
 	if (!Array.isArray(value)) return [];
 	return value
@@ -47,7 +47,7 @@ type CoverRow = {
 	caption: string | null;
 };
 
-/** Hele Editorial-siden. Hver sektion hentes fra sin egen singleton, parallelt. */
+/** hele editorial-siden, hentes parallelt */
 export async function findEditorial(): Promise<Editorial | null> {
 	const [cover, note, moment, voice, question, feature, sound, manifesto, curatedEvents] =
 		await Promise.all([
@@ -89,7 +89,7 @@ export async function findEditorial(): Promise<Editorial | null> {
 			findUpcomingEvents(BIG_PLANS_COUNT)
 		]);
 
-	// Uden et cover er der ingen side at vise
+	// intet cover = ingen side
 	if (!cover?.title) return null;
 
 	const buttonLabel = text(feature?.button_label);
@@ -143,7 +143,7 @@ export async function findEditorial(): Promise<Editorial | null> {
 	};
 }
 
-/** Kun nummeret: bruges, når et læsersvar gemmes, så nummeret ikke kan ændres udefra */
+/** kun nummeret, til når et svar gemmes */
 export async function findIssueNumber(): Promise<{ issue: number; hasQuestion: boolean } | null> {
 	const row = await single<{ issue: number; question: string | null }>(
 		`SELECT c.issue, q.question

@@ -38,10 +38,10 @@
 		</div>
 
 		<div class="flex min-w-0 flex-1 flex-col px-4 py-2.5 md:px-6">
-			<!-- Toprække: titel + kategorier til venstre, knap til højre -->
+			<!-- titel + kategorier og knap -->
 			<div class="flex items-start justify-between gap-3 sm:gap-6">
 				<div class="flex min-w-0 flex-col items-start gap-[9px]">
-					<!-- Titlen er maks 80 tegn (CMS); line-clamp er et sikkerhedsnet, så den aldrig fylder mere end 2 linjer på desktop -->
+					<!-- max 2 linjer på desktop -->
 					<h3
 						class="font-sans text-[clamp(1.5rem,3.4vw,50px)] leading-[1.1] font-normal tracking-[-0.04em]"
 					>
@@ -59,23 +59,23 @@
 					aria-controls="event-{event.id}-details"
 					onclick={() => (isOpen = !isOpen)}
 					class={[
-						'max-sm:size-9 max-sm:justify-center max-sm:px-0 max-sm:py-0',
+						'max-sm:relative max-sm:size-4.5 max-sm:justify-center max-sm:px-0 max-sm:py-0 max-sm:after:absolute max-sm:after:-inset-2.5',
 						!isOpen && 'group-hover:bg-pink'
 					]}
 				>
-					<!-- Mobil: kun rund ikon-knap ved siden af titlen; teksten er stadig til skærmlæsere -->
+					<!-- mobil: kun ikon -->
 					<span class="max-sm:sr-only">{isOpen ? 'hide details' : 'more details'}</span>
 					<ChevronDown
 						aria-hidden="true"
 						class={[
-							'size-3.5 transition-transform duration-250 motion-reduce:transition-none max-sm:size-5.5',
+							'size-3.5 transition-transform duration-250 motion-reduce:transition-none max-sm:size-2.75',
 							isOpen && 'rotate-180'
 						]}
 					/>
 				</PillButton>
 			</div>
 
-			<!-- Detaljer: fylder hele bredden under toprækken. Tekst + billet-knap til venstre, billede til højre -->
+			<!-- detaljer -->
 			{#if isOpen}
 				<div
 					id="event-{event.id}-details"
@@ -94,7 +94,7 @@
 					</div>
 
 					{#if event.image}
-						<!-- Mobil: billedet øverst. Desktop: fast bredde i højre kolonne -->
+						<!-- mobil: billede øverst -->
 						<ImageBlock image={event.image} class="order-first w-full md:order-0 md:w-72" />
 					{/if}
 				</div>

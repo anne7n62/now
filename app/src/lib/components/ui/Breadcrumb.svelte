@@ -1,7 +1,4 @@
-<!--
-	Brødkrummesti. Desktop viser hele stien, mobil viser kun "tilbage" til det nærmeste niveau,
-	så linjen ikke bryder over flere linjer på en smal skærm.
--->
+<!-- brødkrummesti, mobil viser kun tilbage -->
 <script lang="ts">
 	import { ChevronLeft } from '@lucide/svelte';
 
@@ -9,7 +6,7 @@
 
 	let { items }: { items: Crumb[] } = $props();
 
-	// Det nærmeste niveau med et link = "tilbage til oversigt"
+	// nærmeste niveau med link
 	const parent = $derived(items.findLast((item) => item.href));
 </script>
 

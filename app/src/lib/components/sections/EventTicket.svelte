@@ -1,4 +1,4 @@
-<!-- Toppen af event-siden: "billetten" med titel, dato, sted, billet-knap og billede -->
+<!-- toppen af event-siden -->
 <script lang="ts">
 	import TicketFrame from '#lib/components/ui/TicketFrame.svelte';
 	import LinkButton from '#lib/components/ui/LinkButton.svelte';

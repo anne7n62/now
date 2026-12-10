@@ -1,8 +1,4 @@
-<!--
-	Billede i en lys ramme med lodret tekst i venstre side (fx "CONCERT: PONNY")
-	og copyright øverst til højre.
-	size="lg" bruges på event-siden, size="sm" på kortene i Editorial.
--->
+<!-- billede med lodret tekst og copyright -->
 <script lang="ts">
 	import type { ImageBlock } from '#lib/types.js';
 
@@ -19,7 +15,7 @@
 		size === 'lg' ? 'px-5 py-6 pl-9 md:px-7 md:py-7 md:pl-11' : 'px-2 py-2.5 pl-4 shadow-sm'
 	]}
 >
-	<!-- Dekorativ gentagelse af kategori og titel – skjult for skærmlæsere -->
+	<!-- kun pynt, skjult for skærmlæsere -->
 	<span
 		aria-hidden="true"
 		class={[

@@ -2,9 +2,7 @@ import { pool } from '#lib/server/db.js';
 import { DIRECTUS_FORM_TOKEN, DIRECTUS_URL } from '$app/env/private';
 import { IMAGE, type SubmissionValues } from '#lib/submission.js';
 
-/**
- * Tjekker filens første bytes. Filtypen fra browseren kan forfalskes, indholdet kan ikke.
- */
+/** tjekker filens første bytes, filtypen kan forfalskes */
 export async function isAllowedImage(file: File): Promise<boolean> {
 	const b = new Uint8Array(await file.slice(0, 12).arrayBuffer());
 	const ascii = (from: number, to: number) => String.fromCharCode(...b.slice(from, to));
@@ -14,10 +12,7 @@ export async function isAllowedImage(file: File): Promise<boolean> {
 	return (jpeg || png || webp) && IMAGE.types.includes(file.type);
 }
 
-/**
- * Uploader billedet til d9's filbibliotek som brugeren "Add Event form".
- * Rollen må kun oprette filer i mappen "Event submissions". Returnerer filens id.
- */
+/** uploader billedet til d9 og returnerer id */
 export async function uploadSubmissionImage(
 	file: File,
 	title: string,
@@ -26,7 +21,7 @@ export async function uploadSubmissionImage(
 	const body = new FormData();
 	body.append('title', title);
 	if (credit) body.append('copyright', credit);
-	body.append('file', file, file.name); // d9 kræver, at filen kommer sidst
+	body.append('file', file, file.name); // filen skal være sidst
 
 	const response = await fetch(`${DIRECTUS_URL}/files`, {
 		method: 'POST',
@@ -40,11 +35,7 @@ export async function uploadSubmissionImage(
 	return data.id;
 }
 
-/**
- * Gemmer en indsendt event-anmodning i "event_submissions" med status 'new'.
- * Sætter redaktøren den til approved i d9, opretter en flow eventet i weekly_events.
- * Alle værdier sendes som parametre ($1, $2 …), så brugerinput aldrig bliver til SQL.
- */
+/** gemmer event-anmodning med status new */
 export async function createEventSubmission(
 	values: SubmissionValues,
 	imageId: string | null

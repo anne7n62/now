@@ -13,8 +13,7 @@ type EventRow = Omit<CalendarEvent, 'image'> & {
 	image_height: number | null;
 };
 
-/* Publicerede weekly events: fra i dag (dage, der er overstået, vises ikke) og til og med søndag i uge 4.
- */
+/* publicerede events fra i dag til søndag i uge 4 */
 export async function findWeekEvents(): Promise<CalendarEvent[]> {
 	const { rows } = await pool.query<EventRow>(
 		`SELECT e.id,
@@ -51,7 +50,7 @@ export async function findWeekEvents(): Promise<CalendarEvent[]> {
 			...event,
 			image: image_file
 				? {
-						// d9 skalerer og konverterer billedet: ~90 KB WebP i stedet for ~500 KB PNG
+						// d9 skalerer billedet ned
 						src: `${DIRECTUS_URL}/assets/${image_file}?width=900&format=webp`,
 						alt: image_alt ?? '',
 						copyright: image_copyright,

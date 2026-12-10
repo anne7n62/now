@@ -1,9 +1,4 @@
-<!--
-	"Sound of the issue": udgavens playliste i et åbent sage-bånd.
-	Bevidst uden billet-ramme, så manifestet er den eneste billet i afslutningen af siden.
-	Spotifys afspiller sætter cookies, så den indlæses først, når læseren selv klikker.
-	Indtil da vises en knap og et almindeligt link til Spotify.
--->
+<!-- playliste, spotify indlæses først ved klik pga cookies -->
 <script lang="ts">
 	import { ArrowUpRight, Play } from '@lucide/svelte';
 	import { toSpotifyEmbed } from '#lib/utils/spotify.js';

@@ -1,9 +1,8 @@
 // regler for ordene spin words
-// Samme tal står i CMS-feltet "spin_words" (frontpage_cover), men koden håndhæver dem også,
-// så et for langt ord aldrig kan få overskriften til at knække forkert.
+// samme regler som i cms, men koden tjekker dem også
 export const COVER_WORDS = { max: 6, maxLength: 14 } as const;
 
-/** Rydder op i ordene fra CMS'et: trimmer, fjerner tomme, for lange og dubletter, og tager højst 6 */
+/** rydder op i ordene fra cms */
 export function cleanCoverWords(words: unknown, base = 'moment'): string[] {
 	if (!Array.isArray(words)) return [];
 

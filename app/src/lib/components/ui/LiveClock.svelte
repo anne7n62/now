@@ -19,7 +19,7 @@
 	});
 
 	$effect(() => {
-		now = new Date(); // opdater straks i browseren (serverens tid kan være forældet)
+		now = new Date(); // opdater med det samme i browseren
 		const id = setInterval(() => (now = new Date()), 10_000);
 		return () => clearInterval(id);
 	});

@@ -1,7 +1,4 @@
-<!--
-	Genbrugelig billedblok: billede med alt-tekst og evt. copyright.
-	Alt-tekst og copyright ligger på filen i CMS'ets filbibliotek.
--->
+<!-- billede med alt-tekst og copyright -->
 <script lang="ts">
 	import type { ImageBlock } from '#lib/types.js';
 

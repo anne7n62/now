@@ -1,11 +1,11 @@
-<!-- "Om bandet": brødtekst og links under billetten -->
+<!-- om bandet: tekst og links -->
 <script lang="ts">
 	import LinkButton from '#lib/components/ui/LinkButton.svelte';
 	import type { BigEvent } from '#lib/types.js';
 
 	let { event }: { event: BigEvent } = $props();
 
-	// Teksten er almindelig tekst fra CMS'et (ingen HTML). Tomme linjer deler den i afsnit.
+	// tomme linjer deler teksten i afsnit
 	const paragraphs = $derived(
 		(event.about ?? '')
 			.split(/\n\s*\n/)
